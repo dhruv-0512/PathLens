@@ -1,209 +1,156 @@
 # PathLens — Probabilistic Network Tomography and Adaptive Fault Localization
 
-Endpoint-based network fault localization using Bayesian inference, adaptive probing and machine learning over Linux network namespaces and ECMP routing.
+PathLens uses packets sent and received at trusted endpoints to locate loss inside a network whose routers it cannot trust.<br>
+It builds multipath networks in Linux, ranks likely faults with Bayesian inference and chooses the next probes by expected information gain.<br>
+A local dashboard lets you explore measured packet loss, replayed predictions and separate synthetic tests of machine learning detectors.
 
-**v0.3.0 research build** · Python 3.10+ · Linux Mint 22.3 target for the live lab
+**[Quick start](#quick-start) · [Architecture](#architecture) · [Results](#results) · [Repository structure](#repository-structure) · [Experiment guide](docs/EXPERIMENT_GUIDE.md)**
 
-**Stage B remains on hold.** The dashboard reads saved evidence offline. Opening it starts no experiments.
+## The problem
 
-## Install PathLens and open the dashboard
+Suppose packets sent through the upper branch of a network disappear while packets on the lower branch arrive. Can the sender and receiver tell which link failed?
 
-Run these commands from the repository root on Linux with Python 3.10 or newer.
-The distribution and import name are `pathlens`. The GitHub repository name is
-`PathLens`. The [migration notes](docs/MIGRATION.md) describe historical data
-compatibility and the required Stage B freeze regeneration.
+```mermaid
+flowchart LR
+    A([A · Sender]) --> L{L · ECMP}
+    L --> U[U · Upper]
+    L --> D[D · Lower]
+    U --> R[R · Merge]
+    D --> R
+    R --> B([B · Receiver])
+```
+
+Each node runs in its own Linux network namespace. Each arrow represents a virtual Ethernet pair. Router **L** uses equal-cost multipath routing (ECMP) to select a branch. Changing the UDP source port lets the sender sample different routes. Controlled branch blocks before and after diagnosis check which flows consistently use each branch.
+
+**The limit is what the paths reveal.** Every upper-branch packet crosses both L–U and U–R. Either link can produce the same endpoint observations. More probes on those routes can strengthen the case for the upper branch while leaving the exact link ambiguous. PathLens reports that ambiguity. The extended simulation adds observation points to test what changes when those links become distinguishable.
+
+## Quick start
+
+Python 3.10+ · Research build 0.3.0 · No elevated privileges needed for the dashboard or plan preview
 
 ```sh
-test -x .venv/bin/python || python3 -m venv .venv
-python3 -m pip --python .venv install .
-.venv/bin/pathlens --help
+git clone https://github.com/dhruv-0512/PathLens.git
+cd PathLens
+python3 -m venv .venv
+.venv/bin/python -m pip install .
 .venv/bin/pathlens plan --count 400
 sh scripts/dashboard.sh
 ```
 
-The plan command prints a preview. The dashboard uses the standard library
-and can run directly from the checkout. Use pip 22.3+ for the `--python`
-option. For this Mint VM with system setuptools and wheel, the offline
-installation command is `python3 -m pip --python .venv install --no-index
---no-deps /path/to/pathlens.whl` using a wheel built as described in the
-[migration notes](docs/MIGRATION.md). Install the research dependencies
-with `python3 -m pip --python .venv install '.[research]'` for ML and plotting.
-After editing source, reinstall or use `PYTHONPATH=src` for module commands.
-The other installed commands are `pathlens-bench` and `pathlens-replay`.
+Open **[127.0.0.1:8765](http://127.0.0.1:8765/)**. The plan previews commands. The dashboard serves a read-only snapshot and starts no network experiments. Stop it with Ctrl+C and restart to refresh the snapshot.
 
-Open [the local dashboard](http://127.0.0.1:8765/) in a modern browser. Use Ctrl+C to stop. Restart to refresh the snapshot. Use Tab to reach controls and scrollable tables, arrow keys inside selectors and Escape to close the narrow menu. Each report offers CSV and JSON downloads when available.
+A fresh clone includes [published reports and figures](docs/results/) and [bundled dashboard data](dashboard/data_v6/). Raw run archives stay local in `runs/`. Views that depend on missing archives may be unavailable. See the [dashboard data catalog](docs/DASHBOARD.md) for sources and denominators.
 
-## Architecture and provenance
+## Architecture
 
-```text
-PathLens Linux endpoint outcomes -> audit and replay reports --+
-Seeded topology simulations     -> saved policy estimates ----+-> dashboard/data.py
-Synthetic session profiles      -> frozen ML aggregate -------+          |
-                                                                          v
-Browser with local static assets <- loopback HTTP and exports <- dashboard/server.py
+```mermaid
+flowchart TB
+    subgraph Lab["Linux measurement"]
+        C["Experiment controller"] --> N["Namespaces · ECMP · netem"]
+        N --> E["Sender and receiver logs"]
+        E --> J["Join packet IDs and calibrate flows"]
+    end
+    subgraph Diagnosis["Fault localization"]
+        J --> I["Path voting · rate baselines · Bayesian inference"]
+        I --> P["Adaptive planner"]
+        P -->|Next probe batch| C
+        I --> F["Saved predictions and abstentions"]
+    end
+    S["Seeded route simulation"] -->|Simulated observations| I
+    F --> V["Replay and evaluation"]
+    T["Intervention ledger"] -->|Scoring only| V
+    M["Synthetic loss profiles"] --> H["Statistical · supervised · hybrid detectors"]
+    H --> Q["Held-out classification metrics"]
+    V --> D["Read-only dashboard"]
+    Q --> D
+    J --> A["Measurement audit"]
+    A --> D
 ```
 
-The [source catalog](docs/DASHBOARD.md) describes the mapped metrics and denominators. Local run archives are ignored by Git. A checkout without them can show missing reports. Missing evidence stays unknown. The dashboard's default ML view is the separately versioned, fresh-session synthetic robustness run in `runs/ml-robust-v1.json`; historical `runs/ml-full.json`, the earlier aggregate and replay remain separate.
-
-## Measured findings
-
-The first Linux ICMP trace recorded 0/400, 94/400 and 0/400 losses. The [three-trial pilot audit](docs/PILOT_AUDIT.md) found a no-loss abstention and systematic baseline ties. No shared fault was sampled. The pilot cannot establish policy superiority.
-
-## Live loss qualification
-
-[Stage A passed for endpoint loss counts](docs/STAGE_A_RESULTS.md) across 39 builds and 49,920 recorded sends. The lower branch lost 168/768 targeted probes at nominal 25%, equal to upper. Sender stalls limit timing claims. See the [vector figures](docs/results/stage-a/figures.pdf) and [proposed confirmatory protocol](docs/CONFIRMATORY_PROTOCOL.md). The confirmatory study has not started.
-
-## Measured M4–M6
-
-See the [measured-data protocol and actual ICMP results](docs/MEASURED_VALIDATION.md). Verify the preserved pilot without starting a network experiment.
-
-    .venv/bin/python scripts/audit_pilot.py
-    PYTHONPATH=src .venv/bin/python -m pathlens.measured_verify runs/controlled-nWR69gsh/study
-
-The importer replays recorded outcomes. The controlled pilot chooses new packets in batches, then verifies predictions before scoring against the intervention ledger.
-
-[Methodology and architecture](docs/METHODOLOGY.md) · [Milestone status](docs/IMPLEMENTATION_STATUS.md) · [Transfer audit](docs/TECHNICAL_AUDIT.md)
-
-## Synthetic findings
-
-The [simulation study](docs/RESULTS.md) includes 1,305 replayed runs. On the extended simulated topology, Bayesian top-one accuracy at 32 probes was 93% adaptive, 74% random and 62% cyclic. On the basic diamond every method abstained.
-
-The V6 [ML generalization audit](docs/ML_GENERALIZATION_ANALYSIS.md) traced a full-budget weak-impairment collapse to training only at high impairment intensity. The follow-up [frozen robustness experiment](docs/ML_ROBUSTNESS_RESULTS.md) used disjoint synthetic training, development and held-out sessions, tested variable intensity/background/correlation, and compared the statistical detector, four supervised learners and an endpoint-only hybrid. It improved weak-IID generalization for several learners, while centroid feature interactions and correlated loss remain limitations. All findings are synthetic and do not identify intent or establish performance on measured traffic. Stage B remains on hold.
-
-## Reproduce offline checks
-
-Run the commands in the [V6 handoff](docs/V6_HANDOFF.md). The [frozen protocol](docs/V6_ML_PROTOCOL.md) and [benchmark instructions](docs/V6_ML_RESULTS.md) document seeds, grouped splits, stored result reuse and optional dependencies. Viewing results requires no retraining.
-
-## Original study quick start
-
-From the repository root run the following as a normal user. The scripts create a local standard-library virtual environment when needed. The complete offline tests require the research dependencies.
-
-    bash scripts/check.sh
-    bash scripts/benchmark.sh
-
-The first command runs offline tests and builds both command plans. The second repeats the checks, profiles development, runs the held-out, stress and control studies sequentially, and replays each from raw records. Allow roughly 150 MiB per study. Results go under runs/ in a fresh directory. Use an explicit fresh path as the first benchmark argument to choose a destination.
-
-For the live experiment review the source and [M1 guide](M1.md) on a dedicated Linux Mint VM with Python 3.12, iproute2, iputils-ping, procps, veth and sch_netem. In its normal terminal run
-
-    bash scripts/live.sh
-
-This prompts through sudo only for lab operations. It stops on failed M1 acceptance before creating the diamond. Successful M2/M3 runs also replay endpoint joins. M1 writes user-readable JSON. Diamond files are root-private by default. Use sudo cat with the specific path to inspect them. Do not run the legacy v0.2 archives for this procedure.
-
-For individual commands below use
-
-    export PYTHONPATH="$PWD/src"
-    source .venv/bin/activate
-
-## M1 | Single routed path
-
-Start with [M1.md](M1.md). Verify baseline, impairment, recovery and teardown.
-M1 ping measures round-trip success. It cannot locate a link by itself.
-
-## M2 and M3 | Diamond routing and one-way UDP
-
-    PYTHONPATH=src python3 -m pathlens.lab.diamond run01
-    sudo /usr/bin/env PYTHONPATH="$PWD/src" /usr/bin/python3 -P -s -B -m pathlens.lab.diamond run01 --live --seed 42 --flows 32 --repeats 10
-
-The first command prints the plan. The second creates six temporary namespaces.
-Never run in production. Inspect the source first. Use a new destination each time.
-
-| Subnet under 10.78 | .1 | .2 |
+| Step | Engineering decision | Implementation |
 |---|---|---|
-| 1.0/30 | A | L |
-| 2.0/30 | L | U |
-| 3.0/30 | L | D |
-| 4.0/30 | U | R |
-| 5.0/30 | D | R |
-| 6.0/30 | R | B |
+| Measure | Match sender and receiver records by probe ID. Check path stability, delivery and recovery. | [UDP endpoints](src/pathlens/lab/udp.py) · [Diamond lab](src/pathlens/lab/diamond.py) |
+| Infer | Compare path scores with Bayesian updates. On the diamond, Bayesian V2 considers healthy, upper, lower and shared states. | [Inference](src/pathlens/inference.py) · [Bayesian V2](src/pathlens/bayes_v2.py) |
+| Choose the next batch | Estimate how much a delivery or loss would reduce uncertainty, averaging over both possible outcomes. Compare schedules at equal budgets. | [Planning](src/pathlens/planning.py) · [Batch selection](src/pathlens/batch_planning.py) |
+| Verify | Save predictions before scoring against the intervention ledger. Replay from endpoint records. Kernel counters support the audit and stay out of inference. | [Replay](src/pathlens/measured_verify.py) · [Scoring](src/pathlens/measured_score.py) |
+| Test generalization | Vary loss intensity, background loss and correlation across disjoint synthetic sessions. Count abstentions when reporting all-case accuracy. | [Models](src/pathlens/ml_robust_models.py) · [Evaluation](src/pathlens/ml_robust_evaluation.py) |
 
-Each row is a veth pair. ip assigns addresses and adds private routes.
-Namespace-local sysctl enables forwarding on L, U, D and R and disables reverse
-path filtering inside the isolated lab for asymmetric routes. L uses equal-cost
-next hops U and D with IPv4 layer-4 hashing. One UDP source port identifies each
-flow. A stable tuple should stay on one branch. R forwards to B. The return
-route goes via U, but delivery is recorded directly at B without acknowledgments.
+## Results
 
-The controller starts B's receiver, waits for readiness and runs A's sender.
-It repeats identical tuples across seven phases. tc netem blocks U, then D,
-in separate calibration windows. Perfect baseline and recovery plus loss only
-during one branch block allow a branch label. Inconsistent flows remain unknown.
-A second pair of block windows checks stability. The diagnostic window has 25% configured loss on U's egress. No interior counters
-enter inference. Confirm diverse=true, nonzero upper loss, negligible lower
-loss, few unknowns, and cleaned=true. Hash seeds can change between lab builds.
-No diversity means the experiment is inconclusive. Check kernel hash support,
-flow count and routes. Scheduling jitter or receiver timeouts can mimic loss.
+### Linux measurements
 
-manifest.json records versions and node IDs. routes.json records route tables.
-Each phase JSON contains endpoint records keyed by phase and id. UTC timestamps
-are descriptive. Monotonic offsets describe pacing. One-way observations have
-no RTT. predictions.json holds labels, counts and rankings. truth.json describes
-the injected conditions. The controller stops the receiver and deletes owned
-namespaces on normal exit or exceptions. After a forced kill inspect owned.json
-and sudo ip netns list. Verify each name before sudo ip netns del NAME.
-Never delete by wildcard. A fresh disposable VM is safest if ownership is unclear.
+[Stage A](docs/STAGE_A_RESULTS.md) qualified endpoint loss counts and branch attribution across **39 builds and 49,920 UDP sends**. All 4,992 baseline and 4,992 recovery packets arrived. At 25% configured loss, each branch lost 168 of 768 exposed probes (21.9%). Sender stalls limit conclusions about precise timing.
 
-## M4 to M6 | Offline localization
+[![Observed endpoint loss by configured loss rate and fault location](docs/results/stage-a/rates.png)](docs/results/stage-a/figures.pdf)
 
-These commands generate data.
-They do not require a Linux VM. Use initial seeds for development and reserve
-a separate range for final comparison. Freeze settings before the held-out run.
+[Rate estimates](docs/results/stage-a/cells.csv) · [All attempts](docs/results/stage-a/attempts.csv) · [Vector figures](docs/results/stage-a/figures.pdf)
 
-    python -m pathlens.bench dev --seed 1 --trials 5 --uncertainty 0 --topology diamond
-    python -m pathlens.bench validation --seed 10000 --trials 50 --budgets 32 64 128 256 512
-    python -m pathlens.bench stress --seed 20000 --trials 30 --failures 2 --intensity 0.03 --uncertainty 0.4
+The [three-trial localization pilot](docs/PILOT_AUDIT.md) exposed tied baseline scores and a no-loss abstention. It sampled no shared fault. **Stage B confirmatory collection remains on hold.** The live evidence does not establish which probing strategy performs best.
 
-Use --intensity 1 for a hard outage. Each trial stores the declared path
-mixtures, raw JSONL, a manifest, predictions at each budget and a separate
-evaluation ledger. A new synthetic flow independently samples a route per
-observation. The extended topology adds trusted attachment points to break
-ties between serial edges. These extra monitors exist only in simulation.
+### Synthetic experiments
 
-Naive scoring selects the worst empirical path loss and credits its possible
-links. Voting accumulates expected exposure for each lost packet. Bayesian
-inference starts with a uniform prior on one impaired edge and updates in log
-space with P(loss) = 0.005 + (0.25 - 0.005) P(edge on path). This fixed model
-is deliberately misspecified for low loss, simultaneous faults and clean runs.
-Identical exposures cannot distinguish serial links. Ties at first place and
-no-loss runs abstain. Lower-ranked ties use alphabetical order.
+| Research question | Observed result | Scope |
+|---|---|---|
+| Does adaptive probing help? | At 32 probes, Bayesian top-one accuracy reached **93% adaptive**, 74% random and 62% cyclic. | [100 simulated trials with extra observation points](docs/RESULTS.md). The paired interval against random included zero. |
+| Can a detector distinguish intent? | Benign QoS and selective degradation each triggered 100 alarms in 100 trials. | [Matched loss controls](docs/RESULTS.md). Identical loss laws leave intent unobservable. |
+| Does training intensity matter? | Logistic regression rose from **20% to 91.5%** when training covered varied conditions. The statistical detector scored 78% and the hybrid 83%. | [Weak independent loss, 1,536 transmissions, rate features](docs/ML_ROBUSTNESS_RESULTS.md). These are synthetic classification scores, separate from link localization. |
 
-Random, cyclic and adaptive schedules use the same trial seed and budget.
-Adaptive selection maximizes predictive binary entropy minus posterior-weighted
-conditional entropy. Planner time excludes measurement and posterior updates.
-report.json includes Wilson intervals, accuracy, top-three precision and recall,
-abstentions, calibration bins, Brier scores and first sampled budget reaching
-80% average top-one accuracy. Missing entries never reached the target.
-An observed crossing is exploratory. Compare uncertainty before claiming savings.
-Calibration uses forced top scores even on abstentions. Interpret multiclass
-Brier scores only under a single fault. accuracy.svg (or accuracy.png with Matplotlib) plots results.
+## Repository structure
 
-## M7 and M8 | Synthetic selective loss
+The tree groups related files by responsibility. Follow the directory links below for individual scripts, tests and reports.
 
-    python -m pathlens.bench controls --suite security --trials 30 --budgets 512 --seed 30000
+```text
+PathLens/
+├── README.md                         Project overview and entry points
+├── M1.md                             Single-router lab guide
+├── pyproject.toml                    Packaging, dependencies and CLI entry points
+├── src/pathlens/
+│   ├── cli.py                        Command plans and lab entry point
+│   ├── lab/
+│   │   ├── validate.py               Single-path acceptance checks
+│   │   ├── diamond.py, udp.py        ECMP topology and endpoint I/O
+│   │   └── controlled.py, qualification.py, timing.py
+│   ├── measured.py, measured_import.py, measured_verify.py, measured_score.py
+│   ├── inference.py, rate_baselines.py, bayes_v2.py, bayes_v2_score.py
+│   ├── planning.py, batch_planning.py
+│   ├── simulation.py, bench.py, replay.py, offline_comparison.py
+│   ├── evaluation.py, stats.py, charts.py
+│   ├── loss_patterns.py, security_analysis.py
+│   ├── ml_v6/                        Original synthetic models and evaluation
+│   └── ml_robust_v1.py, ml_robust_models.py, ml_robust_evaluation.py
+├── dashboard/
+│   ├── data.py, server.py            Evidence loading and local HTTP API
+│   ├── data_v6/                      Bundled synthetic data and legacy sources
+│   ├── web/                          HTML, CSS and JavaScript
+│   └── test_*.py, web_test.js        API, data and browser logic tests
+├── scripts/
+│   ├── check.sh, dashboard.sh        Offline checks and dashboard launcher
+│   ├── live.sh, controlled.sh, import-measured.sh
+│   ├── benchmark.sh, benchmark_*.py  Simulation and ML studies
+│   ├── audit_*.py, plot_stage_a.py   Evidence checks and figures
+│   ├── confirmatory_*.py, stage_b_prepare.py
+│   └── legacy_loops/                 Archived development runners
+├── tests/                            Lab safeguards, inference and replay tests
+├── docs/
+│   └── results/                       Reports, figures, tables and checksums
+├── work/                             Packaging and release helpers
+├── runs/                             Local experiment archives (ignored)
+└── outputs/                          Local build artifacts (ignored)
+```
 
-Paired observations alternate randomized class order within a declared route
-mixture. A single upper branch link is affected. Clean and shared degradation
-provide false alarm controls. Benign QoS and selective forwarding intentionally
-have the same conditional drop law. A QoS alarm quantifies the risk of falsely
-attributing intent. Probe-aware runs spare a fraction of probes from 0 to 1
-in 0.25 steps. recognition.svg (or recognition.png with Matplotlib) shows discrepancy alarms with Wilson intervals.
-Application samples are synthetic. Random port and size metadata are illustrative.
-Recognition is a Bernoulli model, not a trained traffic recognizer.
+[Core package](src/pathlens/) · [Dashboard](dashboard/) · [Scripts](scripts/) · [Tests](tests/) · [Documentation](docs/) · [Build tools](work/)
 
-The final budget only is tested. Fisher exact tests compare classes within
-matched mixtures. A binomial test checks pooled loss against 0.005. Bonferroni
-adjustment covers both tests, mixtures and nine scenarios per replicate.
-Replicates estimate rates. No correction spans arbitrary repeated user runs.
-Intervals use Wilson bounds. The approximate 80% power effect size uses a normal
-approximation at observed pooled loss and is unreliable near boundaries.
-A uniform label means pooled degradation without detected class dependence.
-It does not establish equality. Correlation, changing routes, sparse real
-traffic and benign scheduling policies can all confound interpretation.
+## Reproduce the work
 
-## Design boundaries
+From the repository root, install the research dependencies and run the offline checks.
 
-Schema 2 uses JSON or JSONL for UDP and synthetic studies. Bump the version for breaking changes. The
-estimator accepts declared flows and observations only. The simulator knows
-the intervention. Only evaluation reads the truth file after predictions
-are written. This module boundary is not OS-level access isolation.
-Do not infer compromise from traffic. Fresh VM qualification, real application capture,
-production validation and robust inference under forged evidence are future work.
+```sh
+.venv/bin/python -m pip install '.[research,test]'
+bash scripts/check.sh
+PYTHONPATH=src .venv/bin/python -m unittest discover -s dashboard
+```
+
+- **Simulation and replay** — The [experiment guide](docs/EXPERIMENT_GUIDE.md) covers benchmark commands, seeds, raw records, scoring and measured pilot replay.
+- **Machine learning** — Read the [generalization investigation](docs/ML_GENERALIZATION_ANALYSIS.md), [frozen protocol](docs/ML_ROBUSTNESS_PROTOCOL.md) and [hybrid decision rule](docs/HYBRID_DETECTOR.md).
+- **Linux lab** — Start with the [single-router guide](M1.md) on a dedicated Linux VM. Live commands require elevated privileges and create temporary namespaces.
+- **Study integrity** — Review the [methodology](docs/METHODOLOGY.md), [confirmatory proposal](docs/CONFIRMATORY_PROTOCOL.md), [recovery procedures](docs/STAGE_B_RECOVERY.md) and [source freeze requirements](docs/MIGRATION.md).
