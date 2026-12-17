@@ -1,3 +1,5 @@
+"""Build outputs/PathLens-M1.pyz from the source checkout and work/runner.py."""
+
 from zipfile import ZipFile, ZIP_DEFLATED
 from pathlib import Path
 Path("outputs").mkdir(exist_ok=True)

@@ -1,4 +1,7 @@
-"""Offline acceptance checks. All network commands are replaced by fixtures."""
+"""Offline M1 acceptance checks using fixtures for all network commands.
+
+Run from the repository root with PYTHONPATH=src python -m unittest discover
+-s tests -p test_m1_validation.py."""
 
 import json
 import signal

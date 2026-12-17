@@ -9,6 +9,7 @@ readme = "README.md"
 version = "0.3.0"
 requires-python = ">=3.10"
 
+# Installed commands for lab plans, offline benchmarks and replay.
 [project.scripts]
 pathlens = "pathlens.cli:main"
 pathlens-bench = "pathlens.bench:main"
