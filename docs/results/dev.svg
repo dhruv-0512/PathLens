@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="55" y="30">Top-one accuracy · Synthetic trials · 95% Wilson intervals</text>
+<text x="300" y="480">Probe budget</text>
+<path d="M60 420H640" stroke="#ddd"/><text x="8" y="425">0%</text>
+<path d="M60 348H640" stroke="#ddd"/><text x="8" y="353">20%</text>
+<path d="M60 276H640" stroke="#ddd"/><text x="8" y="281">40%</text>
+<path d="M60 204H640" stroke="#ddd"/><text x="8" y="209">60%</text>
+<path d="M60 132H640" stroke="#ddd"/><text x="8" y="137">80%</text>
+<path d="M60 60H640" stroke="#ddd"/><text x="8" y="65">100%</text>
+<text x="70.0" y="448" text-anchor="middle">32</text>
+<text x="180.0" y="448" text-anchor="middle">128</text>
+<text x="620.0" y="448" text-anchor="middle">512</text>
+<text x="670" y="70" fill="hsl(0,70%,36%)">adaptive / bayes</text>
+<path d="M70.0 420V263.58631267805714" stroke="hsl(0,70%,36%)" opacity=".4"/>
+<circle cx="70.0" cy="420" r="4" fill="hsl(0,70%,36%)"/>
+<path d="M180.0 420V263.58631267805714" stroke="hsl(0,70%,36%)" opacity=".4"/>
+<circle cx="180.0" cy="420" r="4" fill="hsl(0,70%,36%)"/>
+<path d="M620.0 420V263.58631267805714" stroke="hsl(0,70%,36%)" opacity=".4"/>
+<circle cx="620.0" cy="420" r="4" fill="hsl(0,70%,36%)"/>
+<polyline points="70.0,420 180.0,420 620.0,420" stroke="hsl(0,70%,36%)" stroke-width="2" fill="none"/>
+<text x="670" y="104" fill="hsl(137,70%,36%)">adaptive / naive</text>
+<path d="M70.0 420V263.58631267805714" stroke="hsl(137,70%,36%)" opacity=".4"/>
+<circle cx="70.0" cy="420" r="4" fill="hsl(137,70%,36%)"/>
+<path d="M180.0 420V263.58631267805714" stroke="hsl(137,70%,36%)" opacity=".4"/>
+<circle cx="180.0" cy="420" r="4" fill="hsl(137,70%,36%)"/>
+<path d="M620.0 420V263.58631267805714" stroke="hsl(137,70%,36%)" opacity=".4"/>
+<circle cx="620.0" cy="420" r="4" fill="hsl(137,70%,36%)"/>
+<polyline points="70.0,420 180.0,420 620.0,420" stroke="hsl(137,70%,36%)" stroke-width="2" fill="none"/>
+<text x="670" y="138" fill="hsl(274,70%,36%)">adaptive / vote</text>
+<path d="M70.0 420V263.58631267805714" stroke="hsl(274,70%,36%)" opacity=".4"/>
+<circle cx="70.0" cy="420" r="4" fill="hsl(274,70%,36%)"/>
+<path d="M180.0 420V263.58631267805714" stroke="hsl(274,70%,36%)" opacity=".4"/>
+<circle cx="180.0" cy="420" r="4" fill="hsl(274,70%,36%)"/>
+<path d="M620.0 420V263.58631267805714" stroke="hsl(274,70%,36%)" opacity=".4"/>
+<circle cx="620.0" cy="420" r="4" fill="hsl(274,70%,36%)"/>
+<polyline points="70.0,420 180.0,420 620.0,420" stroke="hsl(274,70%,36%)" stroke-width="2" fill="none"/>
+<text x="670" y="172" fill="hsl(51,70%,36%)">random / bayes</text>
+<path d="M70.0 420V263.58631267805714" stroke="hsl(51,70%,36%)" opacity=".4"/>
+<circle cx="70.0" cy="420" r="4" fill="hsl(51,70%,36%)"/>
+<path d="M180.0 420V263.58631267805714" stroke="hsl(51,70%,36%)" opacity=".4"/>
+<circle cx="180.0" cy="420" r="4" fill="hsl(51,70%,36%)"/>
+<path d="M620.0 420V263.58631267805714" stroke="hsl(51,70%,36%)" opacity=".4"/>
+<circle cx="620.0" cy="420" r="4" fill="hsl(51,70%,36%)"/>
+<polyline points="70.0,420 180.0,420 620.0,420" stroke="hsl(51,70%,36%)" stroke-width="2" fill="none"/>
+<text x="670" y="206" fill="hsl(188,70%,36%)">random / naive</text>
+<path d="M70.0 420V263.58631267805714" stroke="hsl(188,70%,36%)" opacity=".4"/>
+<circle cx="70.0" cy="420" r="4" fill="hsl(188,70%,36%)"/>
+<path d="M180.0 420V263.58631267805714" stroke="hsl(188,70%,36%)" opacity=".4"/>
+<circle cx="180.0" cy="420" r="4" fill="hsl(188,70%,36%)"/>
+<path d="M620.0 420V263.58631267805714" stroke="hsl(188,70%,36%)" opacity=".4"/>
+<circle cx="620.0" cy="420" r="4" fill="hsl(188,70%,36%)"/>
+<polyline points="70.0,420 180.0,420 620.0,420" stroke="hsl(188,70%,36%)" stroke-width="2" fill="none"/>
+<text x="670" y="240" fill="hsl(325,70%,36%)">random / vote</text>
+<path d="M70.0 420V263.58631267805714" stroke="hsl(325,70%,36%)" opacity=".4"/>
+<circle cx="70.0" cy="420" r="4" fill="hsl(325,70%,36%)"/>
+<path d="M180.0 420V263.58631267805714" stroke="hsl(325,70%,36%)" opacity=".4"/>
+<circle cx="180.0" cy="420" r="4" fill="hsl(325,70%,36%)"/>
+<path d="M620.0 420V263.58631267805714" stroke="hsl(325,70%,36%)" opacity=".4"/>
+<circle cx="620.0" cy="420" r="4" fill="hsl(325,70%,36%)"/>
+<polyline points="70.0,420 180.0,420 620.0,420" stroke="hsl(325,70%,36%)" stroke-width="2" fill="none"/>
+<text x="670" y="274" fill="hsl(102,70%,36%)">uniform / bayes</text>
+<path d="M70.0 420V263.58631267805714" stroke="hsl(102,70%,36%)" opacity=".4"/>
+<circle cx="70.0" cy="420" r="4" fill="hsl(102,70%,36%)"/>
+<path d="M180.0 420V263.58631267805714" stroke="hsl(102,70%,36%)" opacity=".4"/>
+<circle cx="180.0" cy="420" r="4" fill="hsl(102,70%,36%)"/>
+<path d="M620.0 420V263.58631267805714" stroke="hsl(102,70%,36%)" opacity=".4"/>
+<circle cx="620.0" cy="420" r="4" fill="hsl(102,70%,36%)"/>
+<polyline points="70.0,420 180.0,420 620.0,420" stroke="hsl(102,70%,36%)" stroke-width="2" fill="none"/>
+<text x="670" y="308" fill="hsl(239,70%,36%)">uniform / naive</text>
+<path d="M70.0 420V263.58631267805714" stroke="hsl(239,70%,36%)" opacity=".4"/>
+<circle cx="70.0" cy="420" r="4" fill="hsl(239,70%,36%)"/>
+<path d="M180.0 420V263.58631267805714" stroke="hsl(239,70%,36%)" opacity=".4"/>
+<circle cx="180.0" cy="420" r="4" fill="hsl(239,70%,36%)"/>
+<path d="M620.0 420V263.58631267805714" stroke="hsl(239,70%,36%)" opacity=".4"/>
+<circle cx="620.0" cy="420" r="4" fill="hsl(239,70%,36%)"/>
+<polyline points="70.0,420 180.0,420 620.0,420" stroke="hsl(239,70%,36%)" stroke-width="2" fill="none"/>
+<text x="670" y="342" fill="hsl(16,70%,36%)">uniform / vote</text>
+<path d="M70.0 420V263.58631267805714" stroke="hsl(16,70%,36%)" opacity=".4"/>
+<circle cx="70.0" cy="420" r="4" fill="hsl(16,70%,36%)"/>
+<path d="M180.0 420V263.58631267805714" stroke="hsl(16,70%,36%)" opacity=".4"/>
+<circle cx="180.0" cy="420" r="4" fill="hsl(16,70%,36%)"/>
+<path d="M620.0 420V263.58631267805714" stroke="hsl(16,70%,36%)" opacity=".4"/>
+<circle cx="620.0" cy="420" r="4" fill="hsl(16,70%,36%)"/>
+<polyline points="70.0,420 180.0,420 620.0,420" stroke="hsl(16,70%,36%)" stroke-width="2" fill="none"/>
+</svg>

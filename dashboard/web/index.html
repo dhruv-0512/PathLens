@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomoNet-X · Evidence dashboard</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+<body>
+<aside>
+  <strong><span>◆</span> TomoNet-X</strong>
+  <button id="menu" aria-controls="pages" aria-expanded="false">Menu</button>
+  <nav id="pages" aria-label="Dashboard"></nav>
+  <div class="hold">Stage B · On hold</div>
+  <small>Read-only startup snapshot<br>No live collection</small>
+</aside>
+<main>
+  <header><h1 id="title" tabindex="-1">Evidence dashboard</h1><button id="theme" aria-pressed="false">Dark mode</button><button id="retry" hidden>Retry</button></header>
+  <section id="history" hidden>
+    
+    <label for="kind">Filter by evidence</label>
+    <select id="kind"></select>
+    <nav id="matches" aria-label="Matching experiments"></nav>
+  </section>
+  <label id="picker">Report source
+    <select id="source" disabled></select>
+  </label>
+  <p role="status" id="status">Loading snapshot…</p>
+  <div id="tools"></div>
+  <div id="report"></div>
+</main>
+</body>
+</html>

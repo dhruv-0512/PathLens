@@ -1,0 +1,202 @@
+{
+  "synthetic": true,
+  "trials": 1000,
+  "discordance": 0.4,
+  "seed": 783402,
+  "bootstrap_seed": 783401,
+  "draws": 50000,
+  "scenarios": [
+    {
+      "effects": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rho": 0.0,
+      "two_sided_rejections": 46,
+      "positive_decisions": 24,
+      "fraction": 0.024,
+      "with_independent_failure": {
+        "0.001": 0.014847235261338512,
+        "0.005": 0.002164163158901677,
+        "0.01": 0.0001927989429716807
+      }
+    },
+    {
+      "effects": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rho": 0.05,
+      "two_sided_rejections": 46,
+      "positive_decisions": 23,
+      "fraction": 0.023,
+      "with_independent_failure": {
+        "0.001": 0.01422860045878274,
+        "0.005": 0.0020739896939474404,
+        "0.01": 0.000184765653681194
+      }
+    },
+    {
+      "effects": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rho": 0.2,
+      "two_sided_rejections": 44,
+      "positive_decisions": 23,
+      "fraction": 0.023,
+      "with_independent_failure": {
+        "0.001": 0.01422860045878274,
+        "0.005": 0.0020739896939474404,
+        "0.01": 0.000184765653681194
+      }
+    },
+    {
+      "effects": [
+        -0.1,
+        0.0,
+        0.1
+      ],
+      "rho": 0.0,
+      "two_sided_rejections": 47,
+      "positive_decisions": 13,
+      "fraction": 0.013,
+      "with_independent_failure": {
+        "0.001": 0.008042252433225027,
+        "0.005": 0.001172255044405075,
+        "0.01": 0.00010443276077632705
+      }
+    },
+    {
+      "effects": [
+        -0.1,
+        0.0,
+        0.1
+      ],
+      "rho": 0.05,
+      "two_sided_rejections": 42,
+      "positive_decisions": 21,
+      "fraction": 0.021,
+      "with_independent_failure": {
+        "0.001": 0.012991330853671199,
+        "0.005": 0.0018936427640389676,
+        "0.01": 0.00016869907510022063
+      }
+    },
+    {
+      "effects": [
+        -0.1,
+        0.0,
+        0.1
+      ],
+      "rho": 0.2,
+      "two_sided_rejections": 39,
+      "positive_decisions": 20,
+      "fraction": 0.02,
+      "with_independent_failure": {
+        "0.001": 0.012372696051115427,
+        "0.005": 0.001803469299084731,
+        "0.01": 0.00016066578580973393
+      }
+    },
+    {
+      "effects": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "rho": 0.0,
+      "two_sided_rejections": 760,
+      "positive_decisions": 760,
+      "fraction": 0.76,
+      "with_independent_failure": {
+        "0.001": 0.4701624499423862,
+        "0.005": 0.06853183336521977,
+        "0.01": 0.006105299860769889
+      }
+    },
+    {
+      "effects": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "rho": 0.05,
+      "two_sided_rejections": 420,
+      "positive_decisions": 420,
+      "fraction": 0.42,
+      "with_independent_failure": {
+        "0.001": 0.2598266170734239,
+        "0.005": 0.03787285528077935,
+        "0.01": 0.0033739815020044123
+      }
+    },
+    {
+      "effects": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "rho": 0.2,
+      "two_sided_rejections": 197,
+      "positive_decisions": 197,
+      "fraction": 0.197,
+      "with_independent_failure": {
+        "0.001": 0.12187105610348695,
+        "0.005": 0.0177641725959846,
+        "0.01": 0.0015825579902258792
+      }
+    },
+    {
+      "effects": [
+        0.0,
+        0.1,
+        0.2
+      ],
+      "rho": 0.0,
+      "two_sided_rejections": 762,
+      "positive_decisions": 762,
+      "fraction": 0.762,
+      "with_independent_failure": {
+        "0.001": 0.47139971954749776,
+        "0.005": 0.06871218029512825,
+        "0.01": 0.006121366439350863
+      }
+    },
+    {
+      "effects": [
+        0.0,
+        0.1,
+        0.2
+      ],
+      "rho": 0.05,
+      "two_sided_rejections": 457,
+      "positive_decisions": 457,
+      "fraction": 0.457,
+      "with_independent_failure": {
+        "0.001": 0.2827161047679875,
+        "0.005": 0.0412092734840861,
+        "0.01": 0.0036712132057524203
+      }
+    },
+    {
+      "effects": [
+        0.0,
+        0.1,
+        0.2
+      ],
+      "rho": 0.2,
+      "two_sided_rejections": 260,
+      "positive_decisions": 260,
+      "fraction": 0.26,
+      "with_independent_failure": {
+        "0.001": 0.16084504866450056,
+        "0.005": 0.023445100888101502,
+        "0.01": 0.002088655215526541
+      }
+    }
+  ]
+}

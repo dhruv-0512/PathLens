@@ -1,0 +1,228 @@
+{
+  "source": "measured-icmp",
+  "phases": {
+    "baseline": {
+      "sent": 400,
+      "lost": 0,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.009512294334296503
+      ],
+      "predictions": {
+        "naive": {
+          "order": [
+            "a-router",
+            "router-b"
+          ],
+          "scores": {
+            "a-router": 1.0,
+            "router-b": 1.0
+          },
+          "tied": [
+            "a-router",
+            "router-b"
+          ],
+          "abstain": "no losses",
+          "equivalent_links": [
+            [
+              "a-router",
+              "router-b"
+            ]
+          ]
+        },
+        "vote": {
+          "order": [
+            "a-router",
+            "router-b"
+          ],
+          "scores": {
+            "a-router": 0.0,
+            "router-b": 0.0
+          },
+          "tied": [
+            "a-router",
+            "router-b"
+          ],
+          "abstain": "no losses",
+          "equivalent_links": [
+            [
+              "a-router",
+              "router-b"
+            ]
+          ]
+        },
+        "bayes": {
+          "order": [
+            "a-router",
+            "router-b"
+          ],
+          "scores": {
+            "a-router": 0.5,
+            "router-b": 0.5
+          },
+          "tied": [
+            "a-router",
+            "router-b"
+          ],
+          "abstain": "no losses",
+          "equivalent_links": [
+            [
+              "a-router",
+              "router-b"
+            ]
+          ]
+        }
+      }
+    },
+    "impaired": {
+      "sent": 400,
+      "lost": 94,
+      "rate": 0.235,
+      "wilson95": [
+        0.1960909748126292,
+        0.278950541184548
+      ],
+      "predictions": {
+        "naive": {
+          "order": [
+            "a-router",
+            "router-b"
+          ],
+          "scores": {
+            "a-router": 1.0,
+            "router-b": 1.0
+          },
+          "tied": [
+            "a-router",
+            "router-b"
+          ],
+          "abstain": "tied suspects",
+          "equivalent_links": [
+            [
+              "a-router",
+              "router-b"
+            ]
+          ]
+        },
+        "vote": {
+          "order": [
+            "a-router",
+            "router-b"
+          ],
+          "scores": {
+            "a-router": 94.0,
+            "router-b": 94.0
+          },
+          "tied": [
+            "a-router",
+            "router-b"
+          ],
+          "abstain": "tied suspects",
+          "equivalent_links": [
+            [
+              "a-router",
+              "router-b"
+            ]
+          ]
+        },
+        "bayes": {
+          "order": [
+            "a-router",
+            "router-b"
+          ],
+          "scores": {
+            "a-router": 0.5,
+            "router-b": 0.5
+          },
+          "tied": [
+            "a-router",
+            "router-b"
+          ],
+          "abstain": "tied suspects",
+          "equivalent_links": [
+            [
+              "a-router",
+              "router-b"
+            ]
+          ]
+        }
+      }
+    },
+    "recovered": {
+      "sent": 400,
+      "lost": 0,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.009512294334296503
+      ],
+      "predictions": {
+        "naive": {
+          "order": [
+            "a-router",
+            "router-b"
+          ],
+          "scores": {
+            "a-router": 1.0,
+            "router-b": 1.0
+          },
+          "tied": [
+            "a-router",
+            "router-b"
+          ],
+          "abstain": "no losses",
+          "equivalent_links": [
+            [
+              "a-router",
+              "router-b"
+            ]
+          ]
+        },
+        "vote": {
+          "order": [
+            "a-router",
+            "router-b"
+          ],
+          "scores": {
+            "a-router": 0.0,
+            "router-b": 0.0
+          },
+          "tied": [
+            "a-router",
+            "router-b"
+          ],
+          "abstain": "no losses",
+          "equivalent_links": [
+            [
+              "a-router",
+              "router-b"
+            ]
+          ]
+        },
+        "bayes": {
+          "order": [
+            "a-router",
+            "router-b"
+          ],
+          "scores": {
+            "a-router": 0.5,
+            "router-b": 0.5
+          },
+          "tied": [
+            "a-router",
+            "router-b"
+          ],
+          "abstain": "no losses",
+          "equivalent_links": [
+            [
+              "a-router",
+              "router-b"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "cleanup": true
+}

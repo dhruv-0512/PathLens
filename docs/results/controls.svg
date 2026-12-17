@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="55" y="30">Alarm rate · Synthetic trials · 95% Wilson intervals</text>
+<text x="300" y="480">Recognition probability</text>
+<path d="M60 420H640" stroke="#ddd"/><text x="8" y="425">0%</text>
+<path d="M60 348H640" stroke="#ddd"/><text x="8" y="353">20%</text>
+<path d="M60 276H640" stroke="#ddd"/><text x="8" y="281">40%</text>
+<path d="M60 204H640" stroke="#ddd"/><text x="8" y="209">60%</text>
+<path d="M60 132H640" stroke="#ddd"/><text x="8" y="137">80%</text>
+<path d="M60 60H640" stroke="#ddd"/><text x="8" y="65">100%</text>
+<text x="70.0" y="448" text-anchor="middle">0.0</text>
+<text x="207.5" y="448" text-anchor="middle">0.25</text>
+<text x="345.0" y="448" text-anchor="middle">0.5</text>
+<text x="482.5" y="448" text-anchor="middle">0.75</text>
+<text x="620.0" y="448" text-anchor="middle">1.0</text>
+<text x="670" y="70" fill="hsl(0,70%,36%)">Discrepancy alarm</text>
+<path d="M70.0 420V406.68234064548517" stroke="hsl(0,70%,36%)" opacity=".4"/>
+<circle cx="70.0" cy="420" r="4" fill="hsl(0,70%,36%)"/>
+<path d="M207.5 416.308371351346V389.5730288554101" stroke="hsl(0,70%,36%)" opacity=".4"/>
+<circle cx="207.5" cy="409.2" r="4" fill="hsl(0,70%,36%)"/>
+<path d="M345.0 383.6569614403028V332.08703019862713" stroke="hsl(0,70%,36%)" opacity=".4"/>
+<circle cx="345.0" cy="362.4" r="4" fill="hsl(0,70%,36%)"/>
+<path d="M482.5 213.70076233767412V148.42724184286095" stroke="hsl(0,70%,36%)" opacity=".4"/>
+<circle cx="482.5" cy="178.79999999999998" r="4" fill="hsl(0,70%,36%)"/>
+<path d="M620.0 73.31765935451483V60" stroke="hsl(0,70%,36%)" opacity=".4"/>
+<circle cx="620.0" cy="60" r="4" fill="hsl(0,70%,36%)"/>
+<polyline points="70.0,420 207.5,409.2 345.0,362.4 482.5,178.79999999999998 620.0,60" stroke="hsl(0,70%,36%)" stroke-width="2" fill="none"/>
+</svg>

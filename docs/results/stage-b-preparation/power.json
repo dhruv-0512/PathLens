@@ -1,0 +1,318 @@
+{
+  "synthetic": true,
+  "limitation": "Sign-flip component only, not power of the joint CI decision; no adequacy claim",
+  "scenarios": [
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783401,
+        "discordance": 0.4,
+        "effect": 0,
+        "correlation": 0,
+        "drop": 0,
+        "win_drop": 0,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 1000,
+      "rejected": 33,
+      "rejection_fraction": 0.033,
+      "mean_complete": 12
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783402,
+        "discordance": 0.4,
+        "effect": 0,
+        "correlation": 0,
+        "drop": 0.001,
+        "win_drop": 0.001,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 689,
+      "rejected": 30,
+      "rejection_fraction": 0.03,
+      "mean_complete": 11.64
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783403,
+        "discordance": 0.4,
+        "effect": 0,
+        "correlation": 0,
+        "drop": 0.005,
+        "win_drop": 0.005,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 170,
+      "rejected": 6,
+      "rejection_fraction": 0.006,
+      "mean_complete": 10.306
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783404,
+        "discordance": 0.4,
+        "effect": 0,
+        "correlation": 0.05,
+        "drop": 0,
+        "win_drop": 0,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 1000,
+      "rejected": 42,
+      "rejection_fraction": 0.042,
+      "mean_complete": 12
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783405,
+        "discordance": 0.4,
+        "effect": 0,
+        "correlation": 0.05,
+        "drop": 0.001,
+        "win_drop": 0.001,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 694,
+      "rejected": 28,
+      "rejection_fraction": 0.028,
+      "mean_complete": 11.65
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783406,
+        "discordance": 0.4,
+        "effect": 0,
+        "correlation": 0.05,
+        "drop": 0.005,
+        "win_drop": 0.005,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 156,
+      "rejected": 5,
+      "rejection_fraction": 0.005,
+      "mean_complete": 10.307
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783407,
+        "discordance": 0.4,
+        "effect": 0,
+        "correlation": 0.2,
+        "drop": 0,
+        "win_drop": 0,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 1000,
+      "rejected": 27,
+      "rejection_fraction": 0.027,
+      "mean_complete": 12
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783408,
+        "discordance": 0.4,
+        "effect": 0,
+        "correlation": 0.2,
+        "drop": 0.001,
+        "win_drop": 0.001,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 708,
+      "rejected": 22,
+      "rejection_fraction": 0.022,
+      "mean_complete": 11.66
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783409,
+        "discordance": 0.4,
+        "effect": 0,
+        "correlation": 0.2,
+        "drop": 0.005,
+        "win_drop": 0.005,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 159,
+      "rejected": 6,
+      "rejection_fraction": 0.006,
+      "mean_complete": 10.324
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783410,
+        "discordance": 0.4,
+        "effect": 0.1,
+        "correlation": 0,
+        "drop": 0,
+        "win_drop": 0,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 1000,
+      "rejected": 755,
+      "rejection_fraction": 0.755,
+      "mean_complete": 12
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783411,
+        "discordance": 0.4,
+        "effect": 0.1,
+        "correlation": 0,
+        "drop": 0.001,
+        "win_drop": 0.001,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 686,
+      "rejected": 524,
+      "rejection_fraction": 0.524,
+      "mean_complete": 11.632
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783412,
+        "discordance": 0.4,
+        "effect": 0.1,
+        "correlation": 0,
+        "drop": 0.005,
+        "win_drop": 0.005,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 173,
+      "rejected": 118,
+      "rejection_fraction": 0.118,
+      "mean_complete": 10.305
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783413,
+        "discordance": 0.4,
+        "effect": 0.1,
+        "correlation": 0.05,
+        "drop": 0,
+        "win_drop": 0,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 1000,
+      "rejected": 413,
+      "rejection_fraction": 0.413,
+      "mean_complete": 12
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783414,
+        "discordance": 0.4,
+        "effect": 0.1,
+        "correlation": 0.05,
+        "drop": 0.001,
+        "win_drop": 0.001,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 702,
+      "rejected": 300,
+      "rejection_fraction": 0.3,
+      "mean_complete": 11.64
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783415,
+        "discordance": 0.4,
+        "effect": 0.1,
+        "correlation": 0.05,
+        "drop": 0.005,
+        "win_drop": 0.005,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 155,
+      "rejected": 62,
+      "rejection_fraction": 0.062,
+      "mean_complete": 10.293
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783416,
+        "discordance": 0.4,
+        "effect": 0.1,
+        "correlation": 0.2,
+        "drop": 0,
+        "win_drop": 0,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 1000,
+      "rejected": 179,
+      "rejection_fraction": 0.179,
+      "mean_complete": 12
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783417,
+        "discordance": 0.4,
+        "effect": 0.1,
+        "correlation": 0.2,
+        "drop": 0.001,
+        "win_drop": 0.001,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 666,
+      "rejected": 128,
+      "rejection_fraction": 0.128,
+      "mean_complete": 11.615
+    },
+    {
+      "scenario": {
+        "trials": 1000,
+        "seed": 783418,
+        "discordance": 0.4,
+        "effect": 0.1,
+        "correlation": 0.2,
+        "drop": 0.005,
+        "win_drop": 0.005,
+        "minimum_sessions": 12,
+        "alpha": 0.05
+      },
+      "eligible": 160,
+      "rejected": 21,
+      "rejection_fraction": 0.021,
+      "mean_complete": 10.301
+    }
+  ],
+  "all_480_completion": {
+    "0": 1,
+    "0.001": 0.6186348025557713,
+    "0.005": 0.09017346495423655,
+    "0.01": 0.008033289290486696
+  }
+}

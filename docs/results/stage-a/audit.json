@@ -1,0 +1,55 @@
+{
+  "previous": [
+    15,
+    127
+  ],
+  "previous_wilson": [
+    0.07289704388252158,
+    0.18574772457019534
+  ],
+  "lower_pilot_fisher": 0.008706526049833145,
+  "single_branch_25_exploratory": {
+    "counts": [
+      336,
+      1536
+    ],
+    "interval": [
+      0.19879166543756932,
+      0.2401116092789689
+    ],
+    "exact_p": 0.004655525781458263
+  },
+  "distinct_maps_per_seed": {
+    "51000": 1,
+    "51001": 1,
+    "51002": 1
+  },
+  "sender_slip_ms": {
+    "min": 0.025693999632494524,
+    "median": 0.3228260003015748,
+    "p99": 536.7544340005043,
+    "max": 917.434467000312
+  },
+  "receive_delay_ms": {
+    "min": 0.015113,
+    "median": 0.339015,
+    "p99": 7.549173,
+    "max": 247.086363
+  },
+  "active_queue_windows": 192,
+  "baseline_recovery_sent": 9984,
+  "diagnostic_queue_totals": {
+    "exposed": 12288,
+    "udp_lost": 2703,
+    "tc_forwarded": 9605,
+    "tc_drops": 2711,
+    "extra_forwarded": 20,
+    "extra_drops": 8,
+    "extra_bytes": 1372
+  },
+  "forwarded_residual_below_minimum_lost_frame": true,
+  "sent": 49920,
+  "received": 37233,
+  "namespaces": 234,
+  "windows": 273
+}

@@ -1,0 +1,5 @@
+attempt,condition,percent,lagged_loss,lagged_sent,other_loss,other_sent,fisher_p
+16,upper,25,15,66,38,190,0.7244958391462393
+18,lower,5,6,86,10,170,0.7867983120910638
+19,lower,10,8,93,17,163,0.8271150471227918
+23,shared,10,42,488,3,24,0.4584011891494378

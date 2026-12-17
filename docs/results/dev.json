@@ -1,0 +1,915 @@
+{
+  "source": "simulation",
+  "paired_bayes": [
+    {
+      "budget": 32,
+      "comparator": "uniform",
+      "n": 5,
+      "adaptive_minus_other": 0,
+      "hoeffding95": [
+        -1,
+        1
+      ]
+    },
+    {
+      "budget": 32,
+      "comparator": "random",
+      "n": 5,
+      "adaptive_minus_other": 0,
+      "hoeffding95": [
+        -1,
+        1
+      ]
+    },
+    {
+      "budget": 128,
+      "comparator": "uniform",
+      "n": 5,
+      "adaptive_minus_other": 0,
+      "hoeffding95": [
+        -1,
+        1
+      ]
+    },
+    {
+      "budget": 128,
+      "comparator": "random",
+      "n": 5,
+      "adaptive_minus_other": 0,
+      "hoeffding95": [
+        -1,
+        1
+      ]
+    },
+    {
+      "budget": 512,
+      "comparator": "uniform",
+      "n": 5,
+      "adaptive_minus_other": 0,
+      "hoeffding95": [
+        -1,
+        1
+      ]
+    },
+    {
+      "budget": 512,
+      "comparator": "random",
+      "n": 5,
+      "adaptive_minus_other": 0,
+      "hoeffding95": [
+        -1,
+        1
+      ]
+    }
+  ],
+  "localization": [
+    {
+      "schedule": "adaptive",
+      "method": "bayes",
+      "budget": 32,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.002291338599889059,
+      "tie_averaged_precision3": 0,
+      "brier": 0.5000002533198252,
+      "calibration": [
+        {
+          "confidence": 0.49978486079400264,
+          "accuracy": {
+            "rate": 0.2,
+            "low": 0.036224108632430176,
+            "high": 0.6244653702374747,
+            "n": 5
+          }
+        }
+      ]
+    },
+    {
+      "schedule": "adaptive",
+      "method": "bayes",
+      "budget": 128,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.008930079999208829,
+      "tie_averaged_precision3": 0,
+      "brier": 0.5,
+      "calibration": [
+        {
+          "confidence": 0.4999999999999974,
+          "accuracy": {
+            "rate": 0.2,
+            "low": 0.036224108632430176,
+            "high": 0.6244653702374747,
+            "n": 5
+          }
+        }
+      ]
+    },
+    {
+      "schedule": "adaptive",
+      "method": "bayes",
+      "budget": 512,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.03563912059853465,
+      "tie_averaged_precision3": 0,
+      "brier": 0.5,
+      "calibration": [
+        {
+          "confidence": 0.5,
+          "accuracy": {
+            "rate": 0.2,
+            "low": 0.036224108632430176,
+            "high": 0.6244653702374747,
+            "n": 5
+          }
+        }
+      ]
+    },
+    {
+      "schedule": "adaptive",
+      "method": "naive",
+      "budget": 32,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.002291338599889059,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "adaptive",
+      "method": "naive",
+      "budget": 128,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.008930079999208829,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "adaptive",
+      "method": "naive",
+      "budget": 512,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.03563912059853465,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "adaptive",
+      "method": "vote",
+      "budget": 32,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.002291338599889059,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "adaptive",
+      "method": "vote",
+      "budget": 128,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.008930079999208829,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "adaptive",
+      "method": "vote",
+      "budget": 512,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.03563912059853465,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "random",
+      "method": "bayes",
+      "budget": 32,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0002506901998913236,
+      "tie_averaged_precision3": 0,
+      "brier": 0.5508740353695385,
+      "calibration": [
+        {
+          "confidence": 0.24864988986363992,
+          "accuracy": {
+            "rate": 0,
+            "low": 0,
+            "high": 0.7934506856227626,
+            "n": 1
+          }
+        },
+        {
+          "confidence": 0.48799235443533057,
+          "accuracy": {
+            "rate": 0.25,
+            "low": 0.04558726080970059,
+            "high": 0.699358157417598,
+            "n": 4
+          }
+        }
+      ]
+    },
+    {
+      "schedule": "random",
+      "method": "bayes",
+      "budget": 128,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0007882831996084861,
+      "tie_averaged_precision3": 0,
+      "brier": 0.5,
+      "calibration": [
+        {
+          "confidence": 0.49999999827026126,
+          "accuracy": {
+            "rate": 0.2,
+            "low": 0.036224108632430176,
+            "high": 0.6244653702374747,
+            "n": 5
+          }
+        }
+      ]
+    },
+    {
+      "schedule": "random",
+      "method": "bayes",
+      "budget": 512,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0029447516005802754,
+      "tie_averaged_precision3": 0,
+      "brier": 0.5,
+      "calibration": [
+        {
+          "confidence": 0.5,
+          "accuracy": {
+            "rate": 0.2,
+            "low": 0.036224108632430176,
+            "high": 0.6244653702374747,
+            "n": 5
+          }
+        }
+      ]
+    },
+    {
+      "schedule": "random",
+      "method": "naive",
+      "budget": 32,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0002506901998913236,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "random",
+      "method": "naive",
+      "budget": 128,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0007882831996084861,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "random",
+      "method": "naive",
+      "budget": 512,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0029447516005802754,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "random",
+      "method": "vote",
+      "budget": 32,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0002506901998913236,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "random",
+      "method": "vote",
+      "budget": 128,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0007882831996084861,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "random",
+      "method": "vote",
+      "budget": 512,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0029447516005802754,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "uniform",
+      "method": "bayes",
+      "budget": 32,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 7.140139991861361e-05,
+      "tie_averaged_precision3": 0,
+      "brier": 0.5002142913956551,
+      "calibration": [
+        {
+          "confidence": 0.4937188353784199,
+          "accuracy": {
+            "rate": 0.2,
+            "low": 0.036224108632430176,
+            "high": 0.6244653702374747,
+            "n": 5
+          }
+        }
+      ]
+    },
+    {
+      "schedule": "uniform",
+      "method": "bayes",
+      "budget": 128,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0002834791999703157,
+      "tie_averaged_precision3": 0,
+      "brier": 0.5000000000000001,
+      "calibration": [
+        {
+          "confidence": 0.4999999972185345,
+          "accuracy": {
+            "rate": 0.2,
+            "low": 0.036224108632430176,
+            "high": 0.6244653702374747,
+            "n": 5
+          }
+        }
+      ]
+    },
+    {
+      "schedule": "uniform",
+      "method": "bayes",
+      "budget": 512,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.001031487600175751,
+      "tie_averaged_precision3": 0,
+      "brier": 0.5,
+      "calibration": [
+        {
+          "confidence": 0.5,
+          "accuracy": {
+            "rate": 0.2,
+            "low": 0.036224108632430176,
+            "high": 0.6244653702374747,
+            "n": 5
+          }
+        }
+      ]
+    },
+    {
+      "schedule": "uniform",
+      "method": "naive",
+      "budget": 32,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 7.140139991861361e-05,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "uniform",
+      "method": "naive",
+      "budget": 128,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0002834791999703157,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "uniform",
+      "method": "naive",
+      "budget": 512,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.001031487600175751,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "uniform",
+      "method": "vote",
+      "budget": 32,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 7.140139991861361e-05,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "uniform",
+      "method": "vote",
+      "budget": 128,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.0002834791999703157,
+      "tie_averaged_precision3": 0
+    },
+    {
+      "schedule": "uniform",
+      "method": "vote",
+      "budget": 512,
+      "top1": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "top3": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.43448246478317465,
+        "n": 5
+      },
+      "abstain": {
+        "rate": 1,
+        "low": 0.5655175352168254,
+        "high": 1,
+        "n": 5
+      },
+      "precision3": 0.0,
+      "recall3": 0.0,
+      "overhead": 0.001031487600175751,
+      "tie_averaged_precision3": 0
+    }
+  ],
+  "security": [],
+  "first_observed_budget_at_80pct": {}
+}

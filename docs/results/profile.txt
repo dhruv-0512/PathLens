@@ -1,0 +1,35 @@
+Tue Dec 15 20:58:21 2026    runs/study/profile.bin
+
+         1048145 function calls (1000116 primitive calls) in 0.852 seconds
+
+   Ordered by: cumulative time
+   List reduced from 738 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     47/1    0.002    0.000    0.879    0.879 {built-in method builtins.exec}
+        1    0.000    0.000    0.879    0.879 <string>:1(<module>)
+        1    0.000    0.000    0.879    0.879 <frozen runpy>:201(run_module)
+        1    0.000    0.000    0.878    0.878 <frozen runpy>:65(_run_code)
+        1    0.001    0.001    0.878    0.878 bench.py:1(<module>)
+        1    0.001    0.001    0.818    0.818 bench.py:107(main)
+       15    0.058    0.004    0.757    0.050 bench.py:22(trial)
+     7680    0.060    0.000    0.190    0.000 inference.py:58(update)
+     7680    0.010    0.000    0.187    0.000 planning.py:4(select)
+60131/59855    0.059    0.000    0.147    0.000 {built-in method builtins.sum}
+     5426    0.007    0.000    0.119    0.000 {built-in method builtins.max}
+     7742    0.007    0.000    0.119    0.000 __init__.py:183(dumps)
+     5120    0.003    0.000    0.112    0.000 planning.py:11(<lambda>)
+     7742    0.020    0.000    0.111    0.000 encoder.py:183(encode)
+     5120    0.017    0.000    0.109    0.000 inference.py:72(gain)
+    46536    0.032    0.000    0.096    0.000 inference.py:24(exposure)
+     7680    0.039    0.000    0.095    0.000 simulation.py:29(draw)
+    55/15    0.001    0.000    0.087    0.006 <frozen importlib._bootstrap>:1349(_find_and_load)
+    55/15    0.000    0.000    0.085    0.006 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+    46/14    0.000    0.000    0.083    0.006 <frozen importlib._bootstrap>:911(_load_unlocked)
+    32/14    0.000    0.000    0.082    0.006 <frozen importlib._bootstrap_external>:989(exec_module)
+   115/30    0.002    0.000    0.077    0.003 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+    15360    0.023    0.000    0.055    0.000 random.py:291(randrange)
+       61    0.000    0.000    0.053    0.001 bench.py:18(save)
+        1    0.003    0.003    0.051    0.051 evaluation.py:18(evaluate)
+
+

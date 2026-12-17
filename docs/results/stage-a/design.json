@@ -1,0 +1,115 @@
+{
+  "status": "proposal only",
+  "blocks": 12,
+  "per_block": 40,
+  "builds": 480,
+  "states": [
+    "healthy",
+    "upper",
+    "lower",
+    "shared"
+  ],
+  "order_templates_per_state": [
+    [
+      "uniform",
+      "random",
+      "coverage_v1",
+      "adaptive",
+      "joint_v1"
+    ],
+    [
+      "random",
+      "adaptive",
+      "uniform",
+      "joint_v1",
+      "coverage_v1"
+    ],
+    [
+      "adaptive",
+      "joint_v1",
+      "random",
+      "coverage_v1",
+      "uniform"
+    ],
+    [
+      "joint_v1",
+      "coverage_v1",
+      "adaptive",
+      "uniform",
+      "random"
+    ],
+    [
+      "coverage_v1",
+      "uniform",
+      "joint_v1",
+      "random",
+      "adaptive"
+    ],
+    [
+      "joint_v1",
+      "adaptive",
+      "coverage_v1",
+      "random",
+      "uniform"
+    ],
+    [
+      "coverage_v1",
+      "joint_v1",
+      "uniform",
+      "adaptive",
+      "random"
+    ],
+    [
+      "uniform",
+      "coverage_v1",
+      "random",
+      "joint_v1",
+      "adaptive"
+    ],
+    [
+      "random",
+      "uniform",
+      "adaptive",
+      "coverage_v1",
+      "joint_v1"
+    ],
+    [
+      "adaptive",
+      "random",
+      "joint_v1",
+      "uniform",
+      "coverage_v1"
+    ]
+  ],
+  "exposures_per_policy": 64,
+  "batch": 8,
+  "checkpoints": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "active_percent": 25,
+  "methods": [
+    "naive",
+    "vote",
+    "bayes",
+    "bayes_v2",
+    "path_rate_v1",
+    "weighted_ls_v1"
+  ],
+  "primary": "bayes_v2 group accuracy at 64, coverage_v1 minus uniform, faults only",
+  "intervention_schedule": "Private shuffle of state x order per session, not drawn",
+  "power_assumptions": {
+    "n_faults": 360,
+    "difference": 0.1,
+    "alpha": 0.05,
+    "independent_pairs": true
+  },
+  "power_by_discordance": {
+    "0.2": 0.9901763472276935,
+    "0.25": 0.965321122997251,
+    "0.35": 0.8838004518939828,
+    "0.4": 0.8376457776043863
+  }
+}

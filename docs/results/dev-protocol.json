@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "output": "runs/study/dev",
+  "suite": "localize",
+  "trials": 5,
+  "seed": 1,
+  "budgets": [
+    32,
+    128,
+    512
+  ],
+  "intensity": 0.25,
+  "uncertainty": 0.0,
+  "topology": "diamond",
+  "failures": 1,
+  "runtime": "3.12.3 (main, Nov  6 2025, 13:44:16) [GCC 13.3.0]"
+}

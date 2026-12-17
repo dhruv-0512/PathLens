@@ -1,0 +1,40 @@
+attempt,seed,condition,percent,complete,cleaned,stable,kernel,seconds,upper_ports,lower_ports,upper_lost,lower_lost,diag_lost,review
+0,51000,healthy,0,True,True,True,6.14.0-37-generic,26.880819526999403,14,18,0,0,0,
+1,51000,upper,5,True,True,True,6.14.0-37-generic,26.712954463000642,14,18,12,0,12,Queue and endpoint counts differ
+2,51000,upper,10,True,True,True,6.14.0-37-generic,26.820003544999963,14,18,21,0,21,Queue and endpoint counts differ
+3,51000,upper,25,True,True,True,6.14.0-37-generic,27.427506180999444,14,18,64,0,64,Queue and endpoint counts differ
+4,51000,upper,50,True,True,True,6.14.0-37-generic,27.53668209999978,14,18,126,0,126,Queue and endpoint counts differ
+5,51000,lower,5,True,True,True,6.14.0-37-generic,49.990488297999946,14,18,0,19,19,Queue and endpoint counts differ
+6,51000,lower,10,True,True,True,6.14.0-37-generic,32.002998171999934,14,18,0,31,31,
+7,51000,lower,25,True,True,True,6.14.0-37-generic,26.95787224200012,14,18,0,60,60,Queue and endpoint counts differ
+8,51000,lower,50,True,True,True,6.14.0-37-generic,27.00121661400044,14,18,0,137,137,
+9,51000,shared,5,True,True,True,6.14.0-37-generic,28.399470387000292,14,18,13,14,27,Queue and endpoint counts differ
+10,51000,shared,10,True,True,True,6.14.0-37-generic,34.267033633999745,14,18,24,24,48,
+11,51000,shared,25,True,True,True,6.14.0-37-generic,27.823191348000364,14,18,69,66,135,Queue and endpoint counts differ
+12,51000,shared,50,True,True,True,6.14.0-37-generic,28.758890580999832,14,18,118,119,237,
+13,51001,healthy,0,True,True,True,6.14.0-37-generic,27.108180811999773,17,15,0,0,0,
+14,51001,upper,5,True,True,True,6.14.0-37-generic,27.13446699799988,17,15,9,0,9,Queue and endpoint counts differ
+15,51001,upper,10,True,True,True,6.14.0-37-generic,27.87029825100035,17,15,25,0,25,Queue and endpoint counts differ
+16,51001,upper,25,True,True,True,6.14.0-37-generic,37.07417683899985,17,15,53,0,53,
+17,51001,upper,50,True,True,True,6.14.0-37-generic,37.37818468700061,17,15,131,0,131,
+18,51001,lower,5,True,True,True,6.14.0-37-generic,40.72793501700016,17,15,0,16,16,
+19,51001,lower,10,True,True,True,6.14.0-37-generic,33.34748252499958,17,15,0,25,25,
+20,51001,lower,25,True,True,True,6.14.0-37-generic,27.21481638200021,17,15,0,51,51,Queue and endpoint counts differ
+21,51001,lower,50,True,True,True,6.14.0-37-generic,26.683999173999837,17,15,0,131,131,Queue and endpoint counts differ
+22,51001,shared,5,True,True,True,6.14.0-37-generic,26.75960314400072,17,15,13,16,29,Queue and endpoint counts differ
+23,51001,shared,10,True,True,True,6.14.0-37-generic,36.026470832000086,17,15,20,25,45,Queue and endpoint counts differ
+24,51001,shared,25,True,True,True,6.14.0-37-generic,33.41691722300038,17,15,56,58,114,
+25,51001,shared,50,True,True,True,6.14.0-37-generic,28.06192979699972,17,15,134,135,269,Queue and endpoint counts differ
+26,51002,healthy,0,True,True,True,6.14.0-37-generic,32.91079752800033,16,16,0,0,0,
+27,51002,upper,5,True,True,True,6.14.0-37-generic,29.978369150000617,16,16,13,0,13,Queue and endpoint counts differ
+28,51002,upper,10,True,True,True,6.14.0-37-generic,26.74177698099993,16,16,31,0,31,Queue and endpoint counts differ
+29,51002,upper,25,True,True,True,6.14.0-37-generic,26.72083766600008,16,16,51,0,51,Queue and endpoint counts differ
+30,51002,upper,50,True,True,True,6.14.0-37-generic,26.71320435100006,16,16,120,0,120,Queue and endpoint counts differ
+31,51002,lower,5,True,True,True,6.14.0-37-generic,27.00492716000008,16,16,0,12,12,Queue and endpoint counts differ
+32,51002,lower,10,True,True,True,6.14.0-37-generic,27.474020505000226,16,16,0,23,23,Queue and endpoint counts differ
+33,51002,lower,25,True,True,True,6.14.0-37-generic,26.933466360999773,16,16,0,57,57,Queue and endpoint counts differ
+34,51002,lower,50,True,True,True,6.14.0-37-generic,26.743415163000464,16,16,0,123,123,Queue and endpoint counts differ
+35,51002,shared,5,True,True,True,6.14.0-37-generic,26.661436536999645,16,16,11,15,26,Queue and endpoint counts differ
+36,51002,shared,10,True,True,True,6.14.0-37-generic,26.95134238800074,16,16,22,23,45,Queue and endpoint counts differ
+37,51002,shared,25,True,True,True,6.14.0-37-generic,28.20598622399939,16,16,72,66,138,Queue and endpoint counts differ
+38,51002,shared,50,True,True,True,6.14.0-37-generic,29.022179499999766,16,16,140,109,249,lower outside nominal interval | Queue and endpoint counts differ

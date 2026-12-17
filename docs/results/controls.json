@@ -1,0 +1,107 @@
+{
+  "source": "simulation",
+  "paired_bayes": [],
+  "localization": [],
+  "security": [
+    {
+      "scenario": "aware",
+      "recognition": 0.0,
+      "alarm": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.03699349820698566,
+        "n": 100
+      },
+      "metric": "zero-recognition control"
+    },
+    {
+      "scenario": "aware",
+      "recognition": 0.25,
+      "alarm": {
+        "rate": 0.03,
+        "low": 0.010254524024038923,
+        "high": 0.08451936429052759,
+        "n": 100
+      },
+      "metric": "TPR"
+    },
+    {
+      "scenario": "aware",
+      "recognition": 0.5,
+      "alarm": {
+        "rate": 0.16,
+        "low": 0.10095288488804781,
+        "high": 0.2442026938927024,
+        "n": 100
+      },
+      "metric": "TPR"
+    },
+    {
+      "scenario": "aware",
+      "recognition": 0.75,
+      "alarm": {
+        "rate": 0.67,
+        "low": 0.5730534379509052,
+        "high": 0.7543687726587196,
+        "n": 100
+      },
+      "metric": "TPR"
+    },
+    {
+      "scenario": "aware",
+      "recognition": 1.0,
+      "alarm": {
+        "rate": 1,
+        "low": 0.9630065017930143,
+        "high": 1,
+        "n": 100
+      },
+      "metric": "TPR"
+    },
+    {
+      "scenario": "clean",
+      "recognition": 0,
+      "alarm": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.03699349820698566,
+        "n": 100
+      },
+      "metric": "FPR"
+    },
+    {
+      "scenario": "qos",
+      "recognition": 0,
+      "alarm": {
+        "rate": 1,
+        "low": 0.9630065017930143,
+        "high": 1,
+        "n": 100
+      },
+      "metric": "benign QoS alarm"
+    },
+    {
+      "scenario": "selective",
+      "recognition": 0,
+      "alarm": {
+        "rate": 1,
+        "low": 0.9630065017930143,
+        "high": 1,
+        "n": 100
+      },
+      "metric": "TPR"
+    },
+    {
+      "scenario": "uniform",
+      "recognition": 0,
+      "alarm": {
+        "rate": 0,
+        "low": 0,
+        "high": 0.03699349820698566,
+        "n": 100
+      },
+      "metric": "FPR"
+    }
+  ],
+  "first_observed_budget_at_80pct": {}
+}

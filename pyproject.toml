@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tomonet-x"
+version = "0.3.0"
+requires-python = ">=3.10"
+
+[project.scripts]
+tomonet = "tomonet.cli:main"
+tomonet-bench = "tomonet.bench:main"
+tomonet-replay = "tomonet.replay:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[project.optional-dependencies]
+research = ["matplotlib>=3.7"]
+test = ["pytest>=7"]
