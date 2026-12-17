@@ -8,3 +8,9 @@ dist/
 runs/
 *.log
 m1-live.json
+
+# Generated distribution archives and local environment state
+/outputs/
+/.agents/
+/.codex/
+/.aws/
