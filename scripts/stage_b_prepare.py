@@ -74,7 +74,7 @@ def engineering(plan, output, count, execute=False):
         builds=selected, plan_sha256=digest, **session.version_hashes())
     if not execute: return preview
     import platform
-    from tomonet.lab.timing import budget, BUILD_SECONDS
+    from pathlens.lab.timing import budget, BUILD_SECONDS
     from .confirmatory_lab import attempt
     if platform.system() != 'Linux' or os.geteuid() != 0:
         raise ValueError('Engineering collection requires root in dedicated Linux VM')

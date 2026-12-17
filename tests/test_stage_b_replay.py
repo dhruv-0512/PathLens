@@ -2,9 +2,9 @@
 import json
 import unittest
 
-from tomonet.measured import BATCH_POLICIES, ComparisonSession, replay
-from tomonet.measured_import import score_frozen
-from tomonet.offline_comparison import METHODS, predict, simulate
+from pathlens.measured import BATCH_POLICIES, ComparisonSession, replay
+from pathlens.measured_import import score_frozen
+from pathlens.offline_comparison import METHODS, predict, simulate
 
 
 def probes(n, affected=()):

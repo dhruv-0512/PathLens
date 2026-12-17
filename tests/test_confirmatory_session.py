@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
-from tomonet.lab.diamond import nodes
+from pathlens.lab.diamond import nodes
 
 from scripts import confirmatory_session as s
 from scripts import confirmatory_dry_run as dry
@@ -171,7 +171,7 @@ class SessionTests(unittest.TestCase):
 
         cases = {
             "pending-creation": lambda ownership, creation, manifest:
-                (creation.update(pending="tnx-0123456789-a"), ownership.update(pending="tnx-0123456789-a")),
+                (creation.update(pending="pathlens-0123456789-a"), ownership.update(pending="pathlens-0123456789-a")),
             "contradictory-ownership": lambda ownership, creation, manifest:
                 creation.update(owned={}),
             "missing-removal": lambda ownership, creation, manifest:
@@ -221,7 +221,7 @@ class SessionTests(unittest.TestCase):
 
     def test_version_inputs(self):
         with patch.object(s, "ROOT", self.base):
-            for name in ("src/tomonet/model.py", "docs/CONFIRMATORY_PROTOCOL.md",
+            for name in ("src/pathlens/model.py", "docs/CONFIRMATORY_PROTOCOL.md",
                          "docs/STAGE_B_DECISIONS.md", "scripts/stage_b_prepare.py",
                          "scripts/confirmatory_design.py", "scripts/confirmatory_report.py",
                          "scripts/confirmatory_dry_run.py", "scripts/confirmatory_statistics.py", "pyproject.toml"):
@@ -229,7 +229,7 @@ class SessionTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("fixture")
             initial = s.version_hashes()
-            (self.base/"src/tomonet/model.py").write_text("changed")
+            (self.base/"src/pathlens/model.py").write_text("changed")
             updated = s.version_hashes()
             self.assertNotEqual(initial["source_sha256"], updated["source_sha256"])
             self.assertEqual(initial["analysis_sha256"], updated["analysis_sha256"])

@@ -14,9 +14,9 @@
 From the repository root in Bash, run without privileges. This prints JSON and creates no lab or output directory.
 
 ```bash
-unset TOMONET_LIVE PYTHONOPTIMIZE
+unset PATHLENS_LIVE PYTHONOPTIMIZE
 export PYTHONPATH="$PWD/src" PYTHONDONTWRITEBYTECODE=1
-.venv/bin/python -m tomonet.lab.qualification --dry-run --seed 51000 --repeats 3
+.venv/bin/python -m pathlens.lab.qualification --dry-run --seed 51000 --repeats 3
 ```
 
 Expect three consecutive endpoint schedules (51000–51002). Each has healthy once, then upper u/tor, lower d/tor and shared a/tol each at 5, 10, 25 and 50 percent in that order. Seeds do not fix kernel loss draws or ECMP assignments.
@@ -41,7 +41,7 @@ Use a dedicated disposable Linux VM with the reviewed trusted checkout and Pytho
 (
   set -eu
   umask 077
-  unset TOMONET_LIVE PYTHONOPTIMIZE
+  unset PATHLENS_LIVE PYTHONOPTIMIZE
   export PYTHONPATH="$PWD/src" PYTHONDONTWRITEBYTECODE=1
   out="$PWD/runs/stage-a-51000-01"
   test -d runs && test -w runs || exit 1
@@ -52,7 +52,7 @@ Use a dedicated disposable Linux VM with the reviewed trusted checkout and Pytho
   tc -V
   ip netns list
   trap 'ip netns list' EXIT
-  .venv/bin/python -m tomonet.lab.qualification --live --seed 51000 --repeats 3 "$out"
+  .venv/bin/python -m pathlens.lab.qualification --live --seed 51000 --repeats 3 "$out"
 )
 ```
 

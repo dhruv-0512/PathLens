@@ -7,7 +7,7 @@ files = [Path(name) for name in ("README.md", "M1.md", "pyproject.toml", ".gitig
 for root in ("docs", "scripts", "src", "tests", "work"):
     files.extend(p for p in Path(root).rglob("*") if p.is_file() and "__pycache__" not in p.parts
                  and p.suffix in {".py", ".sh", ".md", ".json", ".svg", ".txt"})
-target = Path("outputs/TomoNet-X-v0.3.0.zip")
+target = Path("outputs/PathLens-v0.3.0.zip")
 target.parent.mkdir(exist_ok=True)
 with ZipFile(target, "w") as archive:
     for path in sorted(files):

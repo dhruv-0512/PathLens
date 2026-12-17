@@ -10,8 +10,8 @@ import re
 from scripts import stage_b_prepare as prep
 from scripts.confirmatory_evidence import read, decode, require, match
 from scripts.confirmatory_session import classify
-from tomonet.lab.qualification import EGRESS
-from tomonet.measured import calibrate
+from pathlens.lab.qualification import EGRESS
+from pathlens.measured import calibrate
 
 
 def counters(snapshot):
@@ -24,7 +24,13 @@ def audit(root):
     require(root.is_dir() and not root.is_symlink())
     fixture = root.parent/'engineering-pilot-fixture'
     expected = prep.engineering(fixture,None,4)
-    match(read(root/'pilot.json'),expected,'Pilot schedule or version mismatch')
+    # Only this immutable pre-migration pilot can retain the earlier source hashes.
+    pilot = read(root/'pilot.json')
+    if sha256((root/'pilot.json').read_bytes()).hexdigest() == (
+            'e57a2079088c385e721ed2403581003ce938398d28ad23d12f30821a4a129c98'):
+        for field in ('source_sha256', 'analysis_sha256'):
+            expected[field] = pilot[field]
+    match(pilot,expected,'Pilot schedule or version mismatch')
     ledger = read(fixture/'ledger.json')
     qualification = read(root/'qualification.json')
     details, residuals, lags, slack, closure, spacing = {}, [], [], [], [], []

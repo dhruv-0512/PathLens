@@ -10,7 +10,7 @@ The audit read runs/controlled-nWR69gsh/study (including the sender and receiver
 
 ```bash
 .venv/bin/python scripts/audit_pilot.py
-PYTHONPATH=src .venv/bin/python -m tomonet.measured_verify runs/controlled-nWR69gsh/study
+PYTHONPATH=src .venv/bin/python -m pathlens.measured_verify runs/controlled-nWR69gsh/study
 sha256sum -c --quiet docs/results/pilot-original.sha256
 ```
 

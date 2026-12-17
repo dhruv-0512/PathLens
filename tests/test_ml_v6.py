@@ -3,7 +3,7 @@ from collections import Counter
 from unittest.mock import patch
 
 from scripts import loss_patterns as lp
-from tomonet import ml_v6 as ml
+from pathlens import ml_v6 as ml
 
 
 class GroupedFixtures(unittest.TestCase):

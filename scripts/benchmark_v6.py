@@ -6,8 +6,8 @@ from pathlib import Path
 import platform
 from random import Random
 
-from tomonet import ml_v6 as ml
-from tomonet.ml_v6 import models, evaluation
+from pathlens import ml_v6 as ml
+from pathlens.ml_v6 import models, evaluation
 
 ROOT = Path(__file__).resolve().parents[1]
 BUDGETS = {"short": 192, "full": 1536}
@@ -15,7 +15,7 @@ BUDGETS = {"short": 192, "full": 1536}
 
 def settings(smoke):
     files = [Path(__file__), ROOT / "docs/V6_ML_PROTOCOL.md",
-             ROOT / "scripts/loss_patterns.py", ROOT / "scripts/security_analysis.py",
+             ROOT / "src/pathlens/loss_patterns.py", ROOT / "src/pathlens/security_analysis.py",
              *sorted(Path(ml.__file__).parent.glob("*.py"))]
     digest = sha256(b"".join(p.read_bytes() for p in files)).hexdigest()
     return dict(schema="tomonet.synthetic.v6.1", source_sha256=digest,

@@ -1,4 +1,4 @@
-"""Offline, read-only projections of selected TomoNet-X reports."""
+"""Offline, read-only projections of selected PathLens reports."""
 import csv
 import hashlib
 import io
@@ -7,6 +7,7 @@ import math
 import os
 import re
 import stat
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +41,7 @@ ML_FULL_SHA256 = "12c28ad01e867c2be9bfd51f8c7b744dd0ad504b5f81a925328b7cfbd621ec
 ML_FULL_MODELS = ("centroid", "logistic", "random_forest", "statistical", "xgboost")
 ML_FULL_CLASSES = ("application", "baseline", "both_paths", "bulk", "lower_only")
 ML_FULL_CONDITIONS = ("id", "weak", "burst", "route_mix")
-INVALID = (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError, csv.Error)
+INVALID = (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError, csv.Error, zipfile.BadZipFile)
 
 
 def require(condition):
@@ -389,14 +390,13 @@ def ml_robust_rows(text):
     require(meta["splits"] == expected_splits and meta["classes"] == list(ROBUST_CLASSES)
             and set(meta["conditions"]) == set(ROBUST_CONDITIONS))
     source_digest = hashlib.sha256()
-    for relative in meta["source_files"]:
-        require(relative in {"scripts/benchmark_ml_robust.py", "scripts/loss_patterns.py",
-                "scripts/security_analysis.py", "src/tomonet/ml_robust_v1.py",
-                "src/tomonet/ml_robust_models.py", "src/tomonet/ml_robust_evaluation.py",
-                "src/tomonet/ml_v6/models.py", "src/tomonet/ml_v6/evaluation.py",
-                "docs/ML_ROBUSTNESS_PROTOCOL.md"})
-        source_digest.update(relative.encode()); source_digest.update(b"\0")
-        source_digest.update((ROOT / relative).read_bytes()); source_digest.update(b"\0")
+    # Reproduce the original digest from the preserved benchmark source bytes.
+    require(digest == "de58b2353f4af3ecc62962237a5ac37055b9c2b3b806f42baa891bbc0bb0ee7e")
+    with zipfile.ZipFile(ROOT / "dashboard/data_v6/legacy-ml-sources.zip") as archive:
+        for relative in meta["source_files"]:
+            require(archive.getinfo(relative).file_size <= LIMIT)
+            source_digest.update(relative.encode() + b"\0")
+            source_digest.update(archive.read(relative) + b"\0")
     require(source_digest.hexdigest() == meta["source_sha256"]
             and hashlib.sha256((ROOT / "docs/ML_ROBUSTNESS_PROTOCOL.md").read_bytes()).hexdigest()
             == meta["protocol_sha256"])

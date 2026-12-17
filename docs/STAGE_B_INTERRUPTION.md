@@ -10,7 +10,7 @@ confirmatory builds do not serve as interruption tests.
 Run from the project root with the live opt-in unset.
 
 ```sh
-env -u TOMONET_LIVE PYTHONPATH=src .venv/bin/python -B -m unittest \
+env -u PATHLENS_LIVE PYTHONPATH=src .venv/bin/python -B -m unittest \
   tests.test_lab_safeguards tests.test_confirmatory_lab
 ```
 

@@ -1,8 +1,8 @@
 """Check frozen predictions using endpoint evidence alone."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
-import sys
 
 from .inference import Flow, Model, Observation, assess
 from .lab.udp import join
@@ -53,7 +53,9 @@ def verify(directory):
 
 
 def main():
-    root = Path(sys.argv[1])
+    parser = argparse.ArgumentParser(description="Replay saved PathLens experiments.")
+    parser.add_argument("root", type=Path)
+    root = parser.parse_args().root
     dirs = [root] if (root / "manifest.json").exists() else sorted(p for p in root.iterdir() if p.is_dir())
     if not dirs:
         raise ValueError("No trials found")

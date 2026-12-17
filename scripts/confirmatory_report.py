@@ -9,10 +9,10 @@ from pathlib import Path
 from random import Random
 from statistics import mean
 
-from tomonet.bayes_v2 import BayesV2
-from tomonet.bayes_v2_score import location_score, scored_rows
-from tomonet.offline_comparison import METHODS
-from tomonet.stats import wilson
+from pathlens.bayes_v2 import BayesV2
+from pathlens.bayes_v2_score import location_score, scored_rows
+from pathlens.offline_comparison import METHODS
+from pathlens.stats import wilson
 from .confirmatory_evidence import read
 from .confirmatory_dry_run import POLICIES, STATES, fixture_plan, validate, verified_record
 

@@ -2,8 +2,8 @@
 from dataclasses import dataclass
 from random import Random
 
-from scripts.loss_patterns import CELLS, LABELS, features
-from scripts.security_analysis import BASE
+from pathlens.loss_patterns import CELLS, LABELS, features
+from pathlens.security_analysis import BASE
 
 TRAIN = range(1000, 1040)
 DEV = range(1040, 1050)

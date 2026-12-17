@@ -3,11 +3,11 @@ from collections import Counter
 from random import Random
 import unittest
 
-from tomonet.ml_robust_v1 import (BASELINE, CONDITIONS, EVAL_RANGES, GRID,
+from pathlens.ml_robust_v1 import (BASELINE, CONDITIONS, EVAL_RANGES, GRID,
     features, seed_pair, trials, validate_splits)
-from tomonet.ml_robust_models import (ABSTAIN, apply_cutoff, calibrate,
+from pathlens.ml_robust_models import (ABSTAIN, apply_cutoff, calibrate,
     fit, hybrid)
-from tomonet.ml_robust_evaluation import confusion, paired_delta, summarize
+from pathlens.ml_robust_evaluation import confusion, paired_delta, summarize
 
 
 class RobustMlTests(unittest.TestCase):

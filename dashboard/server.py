@@ -1,4 +1,4 @@
-"""Read-only, loopback-only dashboard snapshot."""
+"""PathLens evidence API and read-only dashboard on loopback."""
 import csv
 import io
 import argparse
@@ -66,7 +66,7 @@ def snapshot(root):
     catalog = []
     statuses = Counter()
     observations = Counter()
-    routes = {"/api/health": encode(dict(status="ok", schema_version=version))}
+    routes = {"/api/health": encode(dict(application="PathLens", status="ok", schema_version=version))}
     for source in report["sources"]:
         identity = source["id"]
         status = source["status"]

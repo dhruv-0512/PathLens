@@ -51,7 +51,7 @@ decisions. No claims about real traffic or independent paired observations.
 
 Stage 4 checks only train/development fixtures and split manifests. From root run
 `.venv/bin/python -B -m unittest discover -s tests -p test_ml_v6.py`.
-For an offline fixture iterate `tomonet.ml_v6.trials("train", [1000])`
+For an offline fixture iterate `pathlens.ml_v6.trials("train", [1000])`
 from the checkout. No saved datasets or dashboard integration.
 
 Unit tests also exercise all four generator branches with isolated seed 42,
@@ -60,7 +60,7 @@ no training, calibration or comparison data.
 
 ## Stage 5 model and evaluation rules
 
-From the checkout use tomonet.ml_v6.models.train(budget) separately for
+From the checkout use pathlens.ml_v6.models.train(budget) separately for
 short and full. Keep the returned suite fixed for evaluation. Pass a
 nonempty list of trials for one condition and budget to suite.predict.
 Use calibrated=False for raw model decisions. Statistical always retains

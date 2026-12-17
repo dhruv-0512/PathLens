@@ -130,7 +130,7 @@ within one policy, never interpolated packets, wall time or independent trials.
 A budget counts probes across both branches. Zero branch sends leave loss
 undefined. Mean UDP delay in milliseconds uses receive time minus sender start
 for received probes on that branch through the checkpoint (see
-`src/tomonet/lab/udp.py` and `src/tomonet/measured.py`). No RTT is derived.
+`src/pathlens/lab/udp.py` and `src/pathlens/measured.py`). No RTT is derived.
 ICMP phases and aggregate score reports lack matching diamond branch counts.
 
 ## Inference and strategy comparison

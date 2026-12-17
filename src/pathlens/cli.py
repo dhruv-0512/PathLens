@@ -3,11 +3,11 @@ import json
 import subprocess
 import sys
 
-from tomonet.lab import execute
+from pathlens.lab import execute
 
 
 def main():
-    parser = argparse.ArgumentParser(description="TomoNet-X M1")
+    parser = argparse.ArgumentParser(description="PathLens M1")
     parser.add_argument(
         "action",
         choices="doctor plan up status ping inject-loss clear-loss down".split(),

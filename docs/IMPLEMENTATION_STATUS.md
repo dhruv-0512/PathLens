@@ -1,4 +1,4 @@
-# TomoNet-X implementation status · v0.3.0
+# PathLens implementation status · v0.3.0
 
 | Milestone | Delivered and checked | Remaining evidence or limitation |
 |---|---|---|

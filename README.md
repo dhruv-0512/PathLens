@@ -1,26 +1,42 @@
-# TomoNet-X
+# PathLens — Probabilistic Network Tomography and Adaptive Fault Localization
 
-Can trusted endpoints locate a failing link when intermediate routers cannot be trusted? TomoNet-X combines isolated Linux routing labs with seeded network tomography experiments, Bayesian inference and adaptive probing.
+Endpoint-based network fault localization using Bayesian inference, adaptive probing and machine learning over Linux network namespaces and ECMP routing.
 
 **v0.3.0 research build** · Python 3.10+ · Linux Mint 22.3 target for the live lab
 
 **Stage B remains on hold.** The dashboard reads saved evidence offline. Opening it starts no experiments.
 
-## Install and launch the dashboard
+## Install PathLens and open the dashboard
 
-From the repository root on Linux with Python 3.10+ and venv support, create the environment once if absent. The dashboard uses the standard library and ships its HTML, CSS and JavaScript directly.
+Run these commands from the repository root on Linux with Python 3.10 or newer.
+The distribution and import name are `pathlens`. The GitHub repository name is
+`PathLens`. The [migration notes](docs/MIGRATION.md) describe historical data
+compatibility and the required Stage B freeze regeneration.
 
 ```sh
-test -x .venv/bin/python || python3 -m venv --without-pip .venv
+test -x .venv/bin/python || python3 -m venv .venv
+python3 -m pip --python .venv install .
+.venv/bin/pathlens --help
+.venv/bin/pathlens plan --count 400
 sh scripts/dashboard.sh
 ```
+
+The plan command prints a preview. The dashboard uses the standard library
+and can run directly from the checkout. Use pip 22.3+ for the `--python`
+option. For this Mint VM with system setuptools and wheel, the offline
+installation command is `python3 -m pip --python .venv install --no-index
+--no-deps /path/to/pathlens.whl` using a wheel built as described in the
+[migration notes](docs/MIGRATION.md). Install the research dependencies
+with `python3 -m pip --python .venv install '.[research]'` for ML and plotting.
+After editing source, reinstall or use `PYTHONPATH=src` for module commands.
+The other installed commands are `pathlens-bench` and `pathlens-replay`.
 
 Open [the local dashboard](http://127.0.0.1:8765/) in a modern browser. Use Ctrl+C to stop. Restart to refresh the snapshot. Use Tab to reach controls and scrollable tables, arrow keys inside selectors and Escape to close the narrow menu. Each report offers CSV and JSON downloads when available.
 
 ## Architecture and provenance
 
 ```text
-Recorded Linux endpoint outcomes -> audit and replay reports --+
+PathLens Linux endpoint outcomes -> audit and replay reports --+
 Seeded topology simulations     -> saved policy estimates ----+-> dashboard/data.py
 Synthetic session profiles      -> frozen ML aggregate -------+          |
                                                                           v
@@ -42,7 +58,7 @@ The first Linux ICMP trace recorded 0/400, 94/400 and 0/400 losses. The [three-t
 See the [measured-data protocol and actual ICMP results](docs/MEASURED_VALIDATION.md). Verify the preserved pilot without starting a network experiment.
 
     .venv/bin/python scripts/audit_pilot.py
-    PYTHONPATH=src .venv/bin/python -m tomonet.measured_verify runs/controlled-nWR69gsh/study
+    PYTHONPATH=src .venv/bin/python -m pathlens.measured_verify runs/controlled-nWR69gsh/study
 
 The importer replays recorded outcomes. The controlled pilot chooses new packets in batches, then verifies predictions before scoring against the intervention ledger.
 
@@ -60,7 +76,7 @@ Run the commands in the [V6 handoff](docs/V6_HANDOFF.md). The [frozen protocol](
 
 ## Original study quick start
 
-From the repository root run the following as a normal user. The scripts create a local standard-library virtual environment when needed. No downloads or pip packages are required.
+From the repository root run the following as a normal user. The scripts create a local standard-library virtual environment when needed. The complete offline tests require the research dependencies.
 
     bash scripts/check.sh
     bash scripts/benchmark.sh
@@ -85,8 +101,8 @@ M1 ping measures round-trip success. It cannot locate a link by itself.
 
 ## M2 and M3 | Diamond routing and one-way UDP
 
-    PYTHONPATH=src python3 -m tomonet.lab.diamond run01
-    sudo /usr/bin/env PYTHONPATH="$PWD/src" /usr/bin/python3 -P -s -B -m tomonet.lab.diamond run01 --live --seed 42 --flows 32 --repeats 10
+    PYTHONPATH=src python3 -m pathlens.lab.diamond run01
+    sudo /usr/bin/env PYTHONPATH="$PWD/src" /usr/bin/python3 -P -s -B -m pathlens.lab.diamond run01 --live --seed 42 --flows 32 --repeats 10
 
 The first command prints the plan. The second creates six temporary namespaces.
 Never run in production. Inspect the source first. Use a new destination each time.
@@ -132,9 +148,9 @@ These commands generate data.
 They do not require a Linux VM. Use initial seeds for development and reserve
 a separate range for final comparison. Freeze settings before the held-out run.
 
-    python -m tomonet.bench dev --seed 1 --trials 5 --uncertainty 0 --topology diamond
-    python -m tomonet.bench validation --seed 10000 --trials 50 --budgets 32 64 128 256 512
-    python -m tomonet.bench stress --seed 20000 --trials 30 --failures 2 --intensity 0.03 --uncertainty 0.4
+    python -m pathlens.bench dev --seed 1 --trials 5 --uncertainty 0 --topology diamond
+    python -m pathlens.bench validation --seed 10000 --trials 50 --budgets 32 64 128 256 512
+    python -m pathlens.bench stress --seed 20000 --trials 30 --failures 2 --intensity 0.03 --uncertainty 0.4
 
 Use --intensity 1 for a hard outage. Each trial stores the declared path
 mixtures, raw JSONL, a manifest, predictions at each budget and a separate
@@ -162,7 +178,7 @@ Brier scores only under a single fault. accuracy.svg (or accuracy.png with Matpl
 
 ## M7 and M8 | Synthetic selective loss
 
-    python -m tomonet.bench controls --suite security --trials 30 --budgets 512 --seed 30000
+    python -m pathlens.bench controls --suite security --trials 30 --budgets 512 --seed 30000
 
 Paired observations alternate randomized class order within a declared route
 mixture. A single upper branch link is affected. Clean and shared degradation

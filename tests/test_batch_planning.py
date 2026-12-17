@@ -4,8 +4,8 @@ from itertools import product
 from math import fsum, log, prod
 from unittest.mock import patch
 
-from tomonet.batch_planning import batch_gains
-from tomonet.measured import BATCH_POLICIES, GROUPS, Session
+from pathlens.batch_planning import batch_gains
+from pathlens.measured import BATCH_POLICIES, GROUPS, Session
 
 
 def entropy(weights):
@@ -56,7 +56,7 @@ class BatchPlanning(unittest.TestCase):
     def test_timing_and_repeatability(self):
         for policy in BATCH_POLICIES:
             s = Session(policy, 9)
-            with patch("tomonet.measured.perf_counter_ns", side_effect=[1, 5, 10, 17]):
+            with patch("pathlens.measured.perf_counter_ns", side_effect=[1, 5, 10, 17]):
                 plans = [s.plan(8), s.plan(8)]
             self.assertEqual(s.snapshot()["planner_ns"], 11)
             self.assertEqual(s.update_ns, 0)

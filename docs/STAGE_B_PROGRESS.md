@@ -113,7 +113,7 @@ Each pattern contributes 40 examples per budget, so accuracy equals balanced acc
 
 ## 2026-12-16 · Stage 8 · Offline regression and handoff
 
-Added [Stage B handoff](STAGE_B_HANDOFF.md) with commands, archive coverage and remaining gates. Documentation only. With TOMONET_LIVE unset, PYTHONPATH=src and the existing virtual environment, unittest discovery passed 93 tests and skipped the opt-in live test. Both project previews passed. The default and explicit dry-run session previews matched byte for byte (40 builds, live false). Pilot audit output matched the saved JSON and measured verification succeeded.
+Added [Stage B handoff](STAGE_B_HANDOFF.md) with commands, archive coverage and remaining gates. Documentation only. With PATHLENS_LIVE unset, PYTHONPATH=src and the existing virtual environment, unittest discovery passed 93 tests and skipped the opt-in live test. Both project previews passed. The default and explicit dry-run session previews matched byte for byte (40 builds, live false). Pilot audit output matched the saved JSON and measured verification succeeded.
 
 Before and after checks matched all 820 Stage A and 228 pilot hashes and identical listings of 7,704 accessible files. All five output archives passed CRC checks. Permissions excluded runs/stage-a-51000-01, runs/controlled-nWR69gsh/raw and runs/live-nUi5w84W/diamond from inspection. No offline regression failures remain.
 

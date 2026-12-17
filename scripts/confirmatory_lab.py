@@ -6,9 +6,9 @@ import platform
 import secrets
 from pathlib import Path
 
-from tomonet.lab import active, controlled, qualification as lab
-from tomonet.lab.timing import budget, remaining, span
-from tomonet.lab.udp import join, plans
+from pathlens.lab import active, controlled, qualification as lab
+from pathlens.lab.timing import budget, remaining, span
+from pathlens.lab.udp import join, plans
 from . import confirmatory_session as sessions
 from . import confirmatory_dry_run as dry
 from .confirmatory_evidence import checked_rows, audit_measured

@@ -1,4 +1,4 @@
-# TomoNet-X offline dashboard handoff
+# PathLens offline dashboard handoff
 
 **Stage B remains on hold.** This review changes no decision gates. Live collection stays disabled.
 
@@ -14,10 +14,10 @@ The launcher uses the project virtual environment and Python's standard library.
 
 ## Stage 8 verification
 
-Run with TOMONET_LIVE unset. The following checks passed from the repository root.
+Run with PATHLENS_LIVE unset. The following checks passed from the repository root.
 
 ```sh
-env -u TOMONET_LIVE PYTHONPATH=src .venv/bin/python -B -m unittest discover -s tests
+env -u PATHLENS_LIVE PYTHONPATH=src .venv/bin/python -B -m unittest discover -s tests
 .venv/bin/python -m unittest discover -s dashboard -t .
 sh -n scripts/dashboard.sh
 scripts/dashboard.sh --help

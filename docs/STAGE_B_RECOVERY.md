@@ -20,7 +20,7 @@ intervention_schedule private-v1, the full expected metadata and seeded
 builds, separate study-seeds.json and ledger.json. Each stream uses the
 existing stream-specific digest. The independent stage-b-v2 freeze binds the explicitly selected statistics object,
 these commitments and the raw plan and ledger SHA-256 values. It also binds
-source_sha256 over pyproject.toml, src/tomonet Python files and
+source_sha256 over pyproject.toml, src/pathlens Python files and
 scripts/confirmatory_*.py, and analysis_sha256 over CONFIRMATORY_PROTOCOL.md
 and the design, dry-run, statistics and report scripts. Each tree uses the dry-run digest
 of the relative-path to file SHA-256 mapping. Any change requires review.

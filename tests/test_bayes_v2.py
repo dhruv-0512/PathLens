@@ -1,7 +1,7 @@
 import unittest
 
-from tomonet.bayes_v2 import BayesV2, STATES
-from tomonet.bayes_v2_score import calibration
+from pathlens.bayes_v2 import BayesV2, STATES
+from pathlens.bayes_v2_score import calibration
 
 
 def sample(upper, lower):

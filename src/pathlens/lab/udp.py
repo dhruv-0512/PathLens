@@ -34,7 +34,7 @@ def plans(seed: int | str, count: int, repeats: int) -> list[dict]:
 
 
 def require_endpoint(namespace, role):
-    if not re.fullmatch(r"tnx-[0-9a-f]{10}-" + role, namespace):
+    if not re.fullmatch(r"pathlens-[0-9a-f]{10}-" + role, namespace):
         raise RuntimeError("Invalid lab endpoint")
     if not os.path.samefile("/proc/self/ns/net", "/run/netns/" + namespace):
         raise RuntimeError("Process is outside its lab namespace")

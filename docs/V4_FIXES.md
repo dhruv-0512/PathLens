@@ -50,7 +50,7 @@ gives (17/48)/(1/2) = 17/24. The empty temporary plan fixture retains all
 
 ## Finding map
 
-Paths below are relative to scripts, src/tomonet or tests. Test names identify
+Paths below are relative to scripts, src/pathlens or tests. Test names identify
 where to add or extend coverage. Only rows marked fixed are closed offline.
 
 | Review | Code | Regression file | Resolution or remaining gate |
@@ -101,7 +101,7 @@ From the root with the existing environment, no bytecode and fresh scratch,
 run the following. Treat preview output as text only.
 
 ```sh
-unset TOMONET_LIVE
+unset PATHLENS_LIVE
 export PYTHONPATH=src
 d=$(mktemp -d) || exit 1
 export TMPDIR="$d"
@@ -123,8 +123,8 @@ safe = unittest.TestSuite(t for t in tests if not t.id().endswith(".test_gate_an
 sys.exit(not unittest.TextTestRunner(verbosity=2).run(safe).wasSuccessful())
 PY
 for i in a b; do
-    "$py" -B -m tomonet.cli plan --count 400 > "$d/$i.cli"
-    "$py" -B -m tomonet.lab.diamond preview > "$d/$i.diamond"
+    "$py" -B -m pathlens.cli plan --count 400 > "$d/$i.cli"
+    "$py" -B -m pathlens.lab.diamond preview > "$d/$i.diamond"
     "$py" -B -m scripts.confirmatory_dry_run "$d/$i" --plan-only \
         --order 9284711 --endpoint 2735482 --policy 6351827
     "$py" -B -m scripts.confirmatory_lab "$d/$i" --session 0 --dry-run > "$d/$i.session"
@@ -133,7 +133,7 @@ diff -qr "$d/a" "$d/b"
 for s in cli diamond session; do cmp "$d/a.$s" "$d/b.$s"; done
 "$py" -B scripts/audit_pilot.py > "$d/audit"
 cmp "$d/audit" docs/results/pilot-audit.json
-"$py" -B -m tomonet.measured_verify runs/controlled-nWR69gsh/study
+"$py" -B -m pathlens.measured_verify runs/controlled-nWR69gsh/study
 sha256sum --quiet -c docs/results/stage-a/evidence.sha256 docs/results/pilot-original.sha256
 ```
 

@@ -4,12 +4,12 @@
 
 ## Stage 8 results
 
-From the repository root with Python 3.12.3 in the existing virtual environment, TOMONET_LIVE unset and PYTHONPATH=src, these checks succeeded.
+From the repository root with Python 3.12.3 in the existing virtual environment, PATHLENS_LIVE unset and PYTHONPATH=src, these checks succeeded.
 
 ```sh
 .venv/bin/python -B -m unittest discover -s tests
 .venv/bin/python -B scripts/audit_pilot.py
-.venv/bin/python -B -m tomonet.measured_verify runs/controlled-nWR69gsh/study
+.venv/bin/python -B -m pathlens.measured_verify runs/controlled-nWR69gsh/study
 sha256sum --quiet -c docs/results/stage-a/evidence.sha256 docs/results/pilot-original.sha256
 ```
 
@@ -24,10 +24,10 @@ sha256sum --quiet -c docs/results/stage-a/evidence.sha256 docs/results/pilot-ori
 Run from the repository root. Keep printed plans as text. The public fixture seeds are for offline testing only. The plan generator writes into a fresh temporary directory.
 
 ```sh
-unset TOMONET_LIVE
+unset PATHLENS_LIVE
 export PYTHONPATH=src
-.venv/bin/python -B -m tomonet.cli plan --count 400
-.venv/bin/python -B -m tomonet.lab.diamond preview
+.venv/bin/python -B -m pathlens.cli plan --count 400
+.venv/bin/python -B -m pathlens.lab.diamond preview
 d=$(mktemp -d) || exit 1
 .venv/bin/python -B -m scripts.confirmatory_dry_run "$d/fixture" --plan-only --order 9284711 --endpoint 2735482 --policy 6351827
 .venv/bin/python -B -m scripts.confirmatory_lab "$d/fixture" --session 0 --dry-run

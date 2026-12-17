@@ -1,6 +1,10 @@
 # Stage B execution preparation
 
-Status: engineering preparation available; confirmatory collection NOT READY.
+**Historical instructions for candidate 01. Stage B remains on hold.**
+The four-build pilot has already run. Preserve candidate 01 for replay only.
+The PathLens migration changed both version hashes. Provision a new approved
+candidate, seed commitments, registry and freeze before future collection.
+See [migration notes](MIGRATION.md). Do not rerun the old collection examples.
 No privileged experiments ran during this preparation. Historical evidence is unchanged.
 
 ## Decisions still required
@@ -18,7 +22,7 @@ verdict still needs to be bound to the approved choices before deployment.
 ## Offline commands (repository root)
 
 ```sh
-unset TOMONET_LIVE
+unset PATHLENS_LIVE
 export PYTHONPATH=src
 .venv/bin/python -m scripts.stage_b_prepare hashes
 .venv/bin/python -m scripts.stage_b_prepare pilot runs/stage-b-candidate-01/engineering-pilot-fixture

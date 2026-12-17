@@ -77,7 +77,7 @@ No model runs required. Evidence and algorithms unchanged. Stage B on hold.
 
 Reviewed prior stage summaries, LOSS_EVALUATION.md, loss_patterns,
 loss_evaluation and security_analysis. Wrote docs/V6_ML_PROTOCOL.md before
-fixture checks. Added src/tomonet/ml_v6/__init__.py with reserved session
+fixture checks. Added src/pathlens/ml_v6/__init__.py with reserved session
 and seed validation, paired synthetic profiles and nested budgets. Uses
 the historical six-rate extractor from the checkout. Added tests/test_ml_v6.py.
 
@@ -91,7 +91,7 @@ or browser needed. Stage B remains on hold.
 ## Stage 5 · Offline training and evaluation
 
 Reviewed prior summaries, V6 protocol and fixtures, loss_patterns and
-loss_evaluation. Added models.py and evaluation.py in src/tomonet/ml_v6,
+loss_evaluation. Added models.py and evaluation.py in src/pathlens/ml_v6,
 tests/test_ml_v6_models.py and Stage 5 protocol details. Reused historical
 centroid and statistical functions. No changes to historical evidence.
 The venv lacks pip. Direct module checks found no NumPy, sklearn,

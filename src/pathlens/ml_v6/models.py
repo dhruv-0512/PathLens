@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from math import dist, exp
 
-from scripts import loss_patterns as lp
+from pathlens import loss_patterns as lp
 from . import LABELS, trials
 
 SEED = 900000

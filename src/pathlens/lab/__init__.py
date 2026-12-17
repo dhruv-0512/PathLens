@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .timing import remaining
 
-STATE = Path("/run/tomonet-x-m1")
+STATE = Path("/run/pathlens-m1")
 TOOLS = "ip tc ping sysctl".split()
 
 
@@ -44,7 +44,7 @@ def run(args, allowed=(0,)):
 
 
 def names(token):
-    return [f"tnx-{token}-{role}" for role in ("host-a", "router-1", "host-b")]
+    return [f"pathlens-{token}-{role}" for role in ("host-a", "router-1", "host-b")]
 
 
 def setup(token):
@@ -208,7 +208,7 @@ def locked():
         raise RuntimeError("Use root inside the Linux lab VM")
     import fcntl
 
-    with open("/run/tomonet-x-m1.lock", "a") as lock:
+    with open("/run/pathlens-m1.lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         yield
 

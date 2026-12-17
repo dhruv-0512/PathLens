@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from math import dist
 from statistics import mean, pstdev
 
-from scripts import loss_patterns as historical
+from pathlens import loss_patterns as historical
 from .ml_robust_v1 import features
 from .ml_v6.models import fit_logistic, optional_tree, probabilities
 

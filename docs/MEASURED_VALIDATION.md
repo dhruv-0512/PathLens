@@ -21,7 +21,7 @@ Run these commands from the project root. The audit requires the original run di
 ```bash
 bash scripts/check.sh
 .venv/bin/python scripts/audit_pilot.py
-PYTHONPATH=src .venv/bin/python -m tomonet.measured_verify runs/controlled-nWR69gsh/study
+PYTHONPATH=src .venv/bin/python -m pathlens.measured_verify runs/controlled-nWR69gsh/study
 ```
 
 ## Collection scripts
@@ -45,7 +45,7 @@ The recorded policy processes packets in their original order. Alternative polic
 5. After freezing predictions and cleaning up, the controller writes the target ledger. measured_verify.py reconstructs every branch decision and ranking from raw records before measured_score.py opens the scoring ledger. To repeat verification, run the following with the printed study path.
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m tomonet.measured_verify runs/controlled-XXXXXXXX/study
+PYTHONPATH=src .venv/bin/python -m pathlens.measured_verify runs/controlled-XXXXXXXX/study
 ```
 
 ## Interpretation

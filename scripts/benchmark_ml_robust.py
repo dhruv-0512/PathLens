@@ -8,12 +8,12 @@ import platform
 from random import Random
 import time
 
-from scripts import loss_patterns
-from tomonet import ml_robust_v1 as data
-from tomonet.ml_robust_models import (ABSTAIN, apply_cutoff, calibrate, fit,
+from pathlens import loss_patterns
+from pathlens import ml_robust_v1 as data
+from pathlens.ml_robust_models import (ABSTAIN, apply_cutoff, calibrate, fit,
                                       hybrid)
-from tomonet.ml_robust_v1 import features, trials, validate_splits
-from tomonet.ml_robust_evaluation import (paired_delta, summarize, confusion)
+from pathlens.ml_robust_v1 import features, trials, validate_splits
+from pathlens.ml_robust_evaluation import (paired_delta, summarize, confusion)
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "docs/ML_ROBUSTNESS_PROTOCOL.md"
@@ -25,13 +25,13 @@ TRANSFORMS = ("rate_z", "anscombe_z")
 REGIMES = ("id_only", "multi_intensity")
 SOURCE_FILES = (
     "scripts/benchmark_ml_robust.py",
-    "scripts/loss_patterns.py",
-    "scripts/security_analysis.py",
-    "src/tomonet/ml_robust_v1.py",
-    "src/tomonet/ml_robust_models.py",
-    "src/tomonet/ml_robust_evaluation.py",
-    "src/tomonet/ml_v6/models.py",
-    "src/tomonet/ml_v6/evaluation.py",
+    "src/pathlens/loss_patterns.py",
+    "src/pathlens/security_analysis.py",
+    "src/pathlens/ml_robust_v1.py",
+    "src/pathlens/ml_robust_models.py",
+    "src/pathlens/ml_robust_evaluation.py",
+    "src/pathlens/ml_v6/models.py",
+    "src/pathlens/ml_v6/evaluation.py",
     "docs/ML_ROBUSTNESS_PROTOCOL.md",
 )
 

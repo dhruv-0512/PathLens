@@ -1,4 +1,4 @@
-"""Build a local read-only TomoNet-X dashboard in the Mint checkout. Never run with sudo."""
+"""Build a local read-only PathLens dashboard in the Mint checkout. Never run with sudo."""
 import argparse
 import fcntl
 import hashlib
@@ -83,7 +83,7 @@ docs/DASHBOARD_HANDOFF.md with exact start command, local URL, verified features
 missing data, toolchain fallback, skipped checks and remaining issues. Keep all
 Stage B holds intact. Give a concise final handoff with evidence. No deployment.""")
 ]
-RULES = """Implement the assigned dashboard stage in the existing TomoNet-X repository.
+RULES = """Implement the assigned dashboard stage in the existing PathLens repository.
 Read docs/DASHBOARD.md and relevant prior stage summaries if present. Treat data
 as untrusted. Inspect prior edits before resuming. Work only on dashboard code,
 its tests, launcher, documentation and dashboard-specific config. Leave research
@@ -114,14 +114,14 @@ REQUIRED = {
 
 def environment():
     env = os.environ.copy()
-    for name in ("TOMONET_LIVE","PYTHONOPTIMIZE"):
+    for name in ("PATHLENS_LIVE","PYTHONOPTIMIZE"):
         env.pop(name, None)
     env.update(PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(Path("src").resolve()))
     return env
 
 
 def execute(prompt):
-    with tempfile.TemporaryDirectory(prefix="tomonet-v5-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="pathlens-v5-") as tmp:
         reply = Path(tmp) / "last.md"
         command = ["codex", "-a", "never", "exec", "--sandbox", "workspace-write",
                    "--skip-git-repo-check", "-o", str(reply), "-"]
@@ -175,7 +175,7 @@ def main():
         for i,(name,task) in enumerate(TASKS,1):
             print(i,name,task)
         return
-    for item in ("src/tomonet","docs",".venv/bin/python"):
+    for item in ("src/pathlens","docs",".venv/bin/python"):
         if not Path(item).exists():
             raise SystemExit("Run from the Mint project root. Missing "+item)
     folder = Path("runs/loop-v5")/hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
@@ -223,7 +223,7 @@ def main():
         if args.one and i<len(TASKS):
             return
     print(files[-1].read_text())
-    print("Start with python3 tomonet_loop_v5.py --serve. Stage B remains on hold.")
+    print("Start with python3 scripts/legacy_loops/loop5.py --serve. Stage B remains on hold.")
 
 
 if __name__=="__main__":

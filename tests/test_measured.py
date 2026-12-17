@@ -5,11 +5,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from tomonet.lab import controlled as c, udp
-from tomonet.measured import Session, replay, calibrate, BUDGETS, POLICIES
-from tomonet.measured_import import historical, icmp
-from tomonet.measured_score import evaluate
-from tomonet.measured_verify import verify_trial, main as verify_main
+from pathlens.lab import controlled as c, udp
+from pathlens.measured import Session, replay, calibrate, BUDGETS, POLICIES
+from pathlens.measured_import import historical, icmp
+from pathlens.measured_score import evaluate
+from pathlens.measured_verify import verify_trial, main as verify_main
 
 
 def mock_inventory():
@@ -49,8 +49,8 @@ class MeasuredTests(unittest.TestCase):
         ports = [23456, 27345, 23456]
         with patch.object(udp, "require_endpoint") as guard, patch.object(udp.socket, "socket") as factory, \
              patch("builtins.print"), patch.object(udp.time, "sleep"):
-            udp.send(42, len(ports), 1, "01"*8, "tnx-1234567890-a", ports)
-        guard.assert_called_once_with("tnx-1234567890-a", "a")
+            udp.send(42, len(ports), 1, "01"*8, "pathlens-1234567890-a", ports)
+        guard.assert_called_once_with("pathlens-1234567890-a", "a")
         sock = factory.return_value.__enter__.return_value
         self.assertEqual([c.args[0][1] for c in sock.bind.call_args_list], ports)
         self.assertEqual(sock.sendto.call_count, len(ports))
@@ -155,12 +155,12 @@ class MeasuredTests(unittest.TestCase):
                 run.side_effect = [clear, "", installed] + ([installed] if ok else []) + ["", clear]
                 evidence = []
                 if ok:
-                    with c.impairment({"a": "tnx"}, "a", "tol", 25, evidence):
+                    with c.impairment({"a": "pathlens"}, "a", "tol", 25, evidence):
                         pass
                     self.assertEqual(evidence[0]["end"], good)
                 else:
                     with self.assertRaisesRegex(RuntimeError, "Expected root"):
-                        with c.impairment({"a": "tnx"}, "a", "tol", 25, evidence):
+                        with c.impairment({"a": "pathlens"}, "a", "tol", 25, evidence):
                             self.fail("Measurement started with wrong queue")
                 self.assertIn("del", run.call_args_list[-2].args[0])
                 self.assertEqual(evidence[0]["cleared"], clear)

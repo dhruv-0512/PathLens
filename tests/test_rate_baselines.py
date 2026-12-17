@@ -1,7 +1,7 @@
 """Synthetic diagnostic prefixes only."""
 import unittest
 
-from tomonet.rate_baselines import RateBaselines
+from pathlens.rate_baselines import RateBaselines
 
 
 def sample(upper, lower):

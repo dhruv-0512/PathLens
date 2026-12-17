@@ -3,19 +3,21 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tomonet-x"
+name = "pathlens"
+description = "Endpoint-based network fault localization using Bayesian inference, adaptive probing and machine learning over Linux network namespaces and ECMP routing."
+readme = "README.md"
 version = "0.3.0"
 requires-python = ">=3.10"
 
 [project.scripts]
-tomonet = "tomonet.cli:main"
-tomonet-bench = "tomonet.bench:main"
-tomonet-replay = "tomonet.replay:main"
+pathlens = "pathlens.cli:main"
+pathlens-bench = "pathlens.bench:main"
+pathlens-replay = "pathlens.replay:main"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
 
 [project.optional-dependencies]
-research = ["matplotlib>=3.7"]
+research = ["matplotlib>=3.7", "numpy", "scikit-learn", "xgboost", "threadpoolctl"]
 test = ["pytest>=7"]

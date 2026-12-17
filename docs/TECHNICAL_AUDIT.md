@@ -31,7 +31,7 @@ The source validator now holds one lock across setup, checks and teardown. It ve
 Local verification on the restricted session used the following commands.
 
     PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -p test_m1_validation.py -v
-    PYTHONPATH=src .venv/bin/python -m tomonet.cli plan --count 400
+    PYTHONPATH=src .venv/bin/python -m pathlens.cli plan --count 400
     .venv/bin/python -m compileall -q src tests work
 
 Four new offline checks passed with mocked commands. The plan generated 19 setup commands. Compilation passed. As a fallback a temporary adapter directly executed 15 original fixture cases from the v0.2 archive against current source. It omitted pytest decorators and the SciPy-dependent evaluation import, supplied unittest assertions, approximate comparison and patching, and reproduced the original parameter values. All 15 completed. This is partial evidence only. Two selectivity cases, unmatched classes and the interval case require SciPy. Full pytest execution remains pending. The validator returned passed=false at its root check before setup. No live packet counts exist.

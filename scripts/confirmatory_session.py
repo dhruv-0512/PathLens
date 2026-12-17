@@ -3,7 +3,7 @@ import platform
 from hashlib import sha256
 from pathlib import Path
 
-from tomonet.lab.timing import budget, remaining, SESSION_SECONDS, BUILD_SECONDS
+from pathlens.lab.timing import budget, remaining, SESSION_SECONDS, BUILD_SECONDS
 
 from .confirmatory_statistics import validate_choices
 from . import confirmatory_dry_run as dry
@@ -24,7 +24,7 @@ def version_hashes():
                            for p in paths})
 
     scripts = ROOT/"scripts"
-    return dict(source_sha256=tree([ROOT/"pyproject.toml", *(ROOT/"src/tomonet").rglob("*.py"),
+    return dict(source_sha256=tree([ROOT/"pyproject.toml", *(ROOT/"src/pathlens").rglob("*.py"),
                                     *scripts.glob("confirmatory_*.py"), scripts/"stage_b_prepare.py"]),
                 analysis_sha256=tree([ROOT/"docs/CONFIRMATORY_PROTOCOL.md",
                                       scripts/"confirmatory_design.py",

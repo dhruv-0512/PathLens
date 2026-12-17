@@ -10,7 +10,7 @@ echo "Saving reports in $root"
 controller() {
     sudo /usr/bin/env PYTHONPATH="$PWD/src" /usr/bin/python3 -P -s -B -m "$@"
 }
-controller tomonet.lab.validate > "$root/m1.json"
+controller pathlens.lab.validate > "$root/m1.json"
 .venv/bin/python -c 'import sys,json; print(json.load(open(sys.argv[1]))["samples"])' "$root/m1.json"
-controller tomonet.lab.diamond "$root/diamond" --live --flows 32 --repeats 10 --seed 42
-controller tomonet.replay "$root/diamond"
+controller pathlens.lab.diamond "$root/diamond" --live --flows 32 --repeats 10 --seed 42
+controller pathlens.replay "$root/diamond"

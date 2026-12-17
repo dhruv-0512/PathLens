@@ -32,7 +32,7 @@ PHASES = {
 
 
 def nodes(token: str) -> dict:
-    return {x: f"tnx-{token}-{x}" for x in "aludrb"}
+    return {x: f"pathlens-{token}-{x}" for x in "aludrb"}
 
 
 def setup(n: dict) -> Iterator[list[str]]:

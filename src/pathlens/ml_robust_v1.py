@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from itertools import product
 from random import Random
 
-from scripts.loss_patterns import CELLS, LABELS
+from pathlens.loss_patterns import CELLS, LABELS
 
 BASELINE = range(2000, 2054)
 TRAIN_MULTI = range(2054, 2108)

@@ -6,8 +6,8 @@ from tempfile import TemporaryDirectory
 
 from scripts import confirmatory_dry_run as dry
 from scripts import confirmatory_report as report
-from tomonet.bayes_v2 import BayesV2
-from tomonet.bayes_v2_score import calibration
+from pathlens.bayes_v2 import BayesV2
+from pathlens.bayes_v2_score import calibration
 
 
 class ReportTests(unittest.TestCase):

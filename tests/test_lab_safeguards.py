@@ -5,8 +5,8 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from tomonet import lab
-from tomonet.lab import controlled, timing
+from pathlens import lab
+from pathlens.lab import controlled, timing
 from scripts import confirmatory_session as sessions
 
 

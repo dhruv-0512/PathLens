@@ -13,4 +13,4 @@ if [[ ! -d "$run/endpoint-copy" && ! -x "$run/diamond" ]]; then
     mv -T "$tmp" "$run/endpoint-copy"
 fi
 [[ -x .venv/bin/python ]] || python3 -m venv --without-pip .venv
-PYTHONPATH=src .venv/bin/python -m tomonet.measured_import "$run" "$out/result"
+PYTHONPATH=src .venv/bin/python -m pathlens.measured_import "$run" "$out/result"

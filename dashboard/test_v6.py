@@ -25,7 +25,7 @@ class ShellTests(unittest.TestCase):
     def test_theme_and_retry(self):
         run = test_web.WebTests.javascript(self)
         run("globalThis.localStorage={setItem(k,v){this[k]=v}}; theme.click()")
-        self.assertEqual(run("localStorage['tomonet-theme']"), "dark")
+        self.assertEqual(run("localStorage['pathlens-theme']"), "dark")
         self.assertEqual(run("retry.hidden"), "true")
         run("offline=true; load('cells')")
         self.assertEqual(run("retry.hidden"), "false")

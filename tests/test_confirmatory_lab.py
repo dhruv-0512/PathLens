@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from scripts import confirmatory_lab as c
-from tomonet.lab import diamond
+from pathlens.lab import diamond
 
 
 class LabTests(unittest.TestCase):
@@ -24,7 +24,7 @@ class LabTests(unittest.TestCase):
         def tick():
             self.origin += 1_000_000
             return self.origin
-        self.enterContext(patch("tomonet.lab.timing.time.monotonic_ns", tick))
+        self.enterContext(patch("pathlens.lab.timing.time.monotonic_ns", tick))
         self.clean = True
         self.bad = None
 

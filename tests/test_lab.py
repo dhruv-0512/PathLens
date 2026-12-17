@@ -3,7 +3,7 @@ import unittest
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import patch
-from tomonet import lab
+from pathlens import lab
 
 
 class LabTests(unittest.TestCase):
@@ -77,10 +77,10 @@ class LabTests(unittest.TestCase):
             self.assertEqual(existing, {"unrelated"})
             self.assertFalse(lab.STATE.exists())
 
-    @unittest.skipUnless(os.getenv("TOMONET_LIVE") == "1", "opt-in Linux VM only")
+    @unittest.skipUnless(os.getenv("PATHLENS_LIVE") == "1", "opt-in Linux VM only")
     def test_live(self):
         import json
-        from tomonet.lab.validate import validate
+        from pathlens.lab.validate import validate
 
         report = validate()
         print(json.dumps(report, indent=2))

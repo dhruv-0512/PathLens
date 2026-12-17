@@ -8,8 +8,8 @@ from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import patch
 
-from tomonet import lab
-from tomonet.lab import validate as validation
+from pathlens import lab
+from pathlens.lab import validate as validation
 
 
 class Acceptance(unittest.TestCase):

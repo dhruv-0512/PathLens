@@ -1,4 +1,4 @@
-"""Run from the TomoNet-X project root using python3. Standard library only."""
+"""Run from the PathLens project root using python3. Standard library only."""
 import argparse
 import hashlib
 import os
@@ -17,7 +17,7 @@ TASKS = [
     "Build an offline supervised classification baseline for observable loss patterns using synthetic data only. Separate related trials and session variants across splits, exclude intervention metadata and identifiers, fit preprocessing on training only. Compare a simple classifier with statistical detection on untouched test groups and report limitations. Do not treat Stage A as labeled security data.",
     "Run offline regression checks, verify existing archives remain intact and write docs/STAGE_B_HANDOFF.md with actual results, blockers, remaining live validation, and reviewed preview commands. Keep live runs and publication on hold. Do not mark the project complete."
 ]
-RULES = """Work inside the existing TomoNet-X repository. Read the relevant docs,
+RULES = """Work inside the existing PathLens repository. Read the relevant docs,
 source, existing progress and tests before editing. Complete only the assigned
 stage. Keep existing user work, archived runs, original algorithms and raw data
 intact. Never tune to pilot outcomes. Keep ground truth and queue evidence out
@@ -38,8 +38,8 @@ def main():
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--one", action="store_true", help="Run just the next pending stage")
     args = parser.parse_args()
-    if not Path("src/tomonet").is_dir() or not Path("pyproject.toml").is_file():
-        raise SystemExit("Run from your TomoNet-X repository root.")
+    if not Path("src/pathlens").is_dir() or not Path("pyproject.toml").is_file():
+        raise SystemExit("Run from your PathLens repository root.")
     if args.preview:
         for i, task in enumerate(TASKS, 1):
             print(i, task)
@@ -50,7 +50,7 @@ def main():
     if not shutil.which("codex"):
         raise SystemExit("Codex CLI missing from PATH.")
     key = hashlib.sha256(str(Path.cwd().resolve()).encode()).hexdigest()[:16]
-    state = Path.home()/".local"/"state"/"tomonet-loop-v2"/key
+    state = Path.home()/".local"/"state"/"pathlens-loop-v2"/key
     state.mkdir(mode=0o700, parents=True, exist_ok=True)
     lock = (state/"lock").open("a")
     try:

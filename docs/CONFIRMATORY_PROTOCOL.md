@@ -26,7 +26,7 @@ Does minimum-coverage joint information planning change the probability that Bay
 | joint_v1 | Maximize exact mutual information over nine splits of eight probes |
 | coverage_v1 | Same joint criterion with at least one observation per branch per batch |
 
-Use the existing planner model and batch tie rules in src/tomonet/batch_planning.py and measured.py. The planner uses the single-fault Model. Bayes V2 is an independent estimator on the resulting measurements. Substituting a four-state planner changes the intervention and requires a new protocol. All six estimators see identical ordered observations within a policy.
+Use the existing planner model and batch tie rules in src/pathlens/batch_planning.py and measured.py. The planner uses the single-fault Model. Bayes V2 is an independent estimator on the resulting measurements. Substituting a four-state planner changes the intervention and requires a new protocol. All six estimators see identical ordered observations within a policy.
 
 | Estimator | Role and frozen settings |
 |---|---|

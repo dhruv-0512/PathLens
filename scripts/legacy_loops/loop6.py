@@ -1,4 +1,4 @@
-"""TomoNet-X V6. Dashboard redesign and synthetic ML benchmarks. Run from the Mint project root."""
+"""PathLens V6. Dashboard redesign and synthetic ML benchmarks. Run from the Mint project root."""
 import argparse
 import fcntl
 import hashlib
@@ -50,10 +50,10 @@ with disjoint deterministic seeds, budgets and no overlap with historical
 holdouts. Define in-distribution, weaker unseen loss, correlated burst, and
 route-mix shift cases. Use observable behavior labels only. Ensure scenarios do
 not leak through metadata, paired traces, preprocessing or budget prefixes.
-Implement the grouped generator and validation under src/tomonet/ml_v6/.
+Implement the grouped generator and validation under src/pathlens/ml_v6/.
 Add tests/test_ml_v6.py for grouped leakage, reproducibility and edge cases.
 Exercise small synthetic fixtures. Keep held-out comparisons for stage 6."""),
-("models", """Implement model training and evaluation in src/tomonet/ml_v6/. Preserve
+("models", """Implement model training and evaluation in src/pathlens/ml_v6/. Preserve
 the nearest-centroid and statistical methods. Add multinomial logistic regression,
 random forest and XGBoost adapters, fixed seeds and bounded CPU. Check local
 dependencies. If sklearn is unavailable implement and verify a small stable
@@ -97,7 +97,7 @@ Avoid fabricated claims or license choices. Write docs/V6_HANDOFF.md with exact
 checks, unfinished items, dependency gaps, launch instructions and final status.""")
 ]
 
-RULES = """Implement this stage in the user's existing Linux Mint TomoNet-X repository.
+RULES = """Implement this stage in the user's existing Linux Mint PathLens repository.
 Read existing code and docs, relevant prior stage summaries and docs/V6_PROGRESS.md
 when present. Resume partial edits. Keep an accurate progress log. Work only on
 dashboard code, its tests and launcher, new offline ML modules, documentation
@@ -119,14 +119,14 @@ tools alone do not block a functional fallback; record exactly what was skipped.
 """
 REQUIRED = {
     1: ["docs/V6_PROGRESS.md","dashboard/test_v6.py"],
-    4: ["docs/V6_ML_PROTOCOL.md","src/tomonet/ml_v6/__init__.py","tests/test_ml_v6.py"],
+    4: ["docs/V6_ML_PROTOCOL.md","src/pathlens/ml_v6/__init__.py","tests/test_ml_v6.py"],
     6: ["scripts/benchmark_v6.py","docs/V6_ML_RESULTS.md"],
     8: ["docs/V6_HANDOFF.md","README.md"],
 }
 
 def environment():
     env = os.environ.copy()
-    for name in ("TOMONET_LIVE","PYTHONOPTIMIZE"):
+    for name in ("PATHLENS_LIVE","PYTHONOPTIMIZE"):
         env.pop(name, None)
     env.update(PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(Path("src").resolve()))
     env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
@@ -134,7 +134,7 @@ def environment():
 
 
 def execute(prompt):
-    with tempfile.TemporaryDirectory(prefix="tomonet-v6-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="pathlens-v6-") as tmp:
         reply = Path(tmp) / "last.md"
         command = ["codex", "-a", "never", "exec", "--sandbox", "workspace-write",
                    "--skip-git-repo-check", "-o", str(reply), "-"]
@@ -194,7 +194,7 @@ def main():
         for i,(name,task) in enumerate(TASKS,1):
             print(i,name,task)
         return
-    for item in ("src/tomonet","docs",".venv/bin/python","dashboard/server.py","scripts/dashboard.sh"):
+    for item in ("src/pathlens","docs",".venv/bin/python","dashboard/server.py","scripts/dashboard.sh"):
         if not Path(item).exists():
             raise SystemExit("Run from the Mint project root. Missing "+item)
     folder = Path("runs/loop-v6")/hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
@@ -242,7 +242,7 @@ def main():
         if args.one and i<len(TASKS):
             return
     print(files[-1].read_text())
-    print("Start with python3 tomonet_loop_v6.py --serve. Stage B remains on hold.")
+    print("Start with python3 scripts/legacy_loops/loop6.py --serve. Stage B remains on hold.")
 
 
 if __name__=="__main__":

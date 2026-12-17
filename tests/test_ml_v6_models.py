@@ -1,8 +1,8 @@
 import unittest
 from math import isclose
 
-from tomonet.ml_v6 import models as m
-from tomonet.ml_v6.evaluation import metrics, common_decisions
+from pathlens.ml_v6 import models as m
+from pathlens.ml_v6.evaluation import metrics, common_decisions
 
 A, B, C, D, E = m.LABELS
 U = m.ABSTAIN

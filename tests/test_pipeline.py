@@ -5,11 +5,11 @@ from math import comb, log
 from pathlib import Path
 from unittest.mock import patch
 
-from tomonet import bench, replay
-from tomonet.inference import Model, Observation, assess
-from tomonet.lab import diamond, udp
-from tomonet.simulation import routes
-from tomonet.stats import fisher, upper_tail, wilson
+from pathlens import bench, replay
+from pathlens.inference import Model, Observation, assess
+from pathlens.lab import diamond, udp
+from pathlens.simulation import routes
+from pathlens.stats import fisher, upper_tail, wilson
 
 
 class Pipeline(unittest.TestCase):
@@ -43,7 +43,7 @@ class Pipeline(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             udp.send(1, 2, 1, "00"*8, "host")
         with patch("os.path.samefile", return_value=False), self.assertRaises(RuntimeError):
-            udp.receive(1, 2, 1, "00"*8, "tnx-1234567890-b")
+            udp.receive(1, 2, 1, "00"*8, "pathlens-1234567890-b")
 
     def test_frozen_vote_scores(self):
         flows = routes(0, "diamond")

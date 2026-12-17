@@ -837,11 +837,11 @@ function setDark(on) {
   theme.setAttribute("aria-pressed",String(on))
   document.documentElement?.setAttribute("data-theme",on?"dark":"light")
 }
-try { setDark(localStorage.getItem("tomonet-theme")==="dark") } catch { setDark(false) }
+try { setDark((localStorage.getItem("pathlens-theme") ?? localStorage.getItem("tomonet-theme"))==="dark") } catch { setDark(false) }
 theme.addEventListener("click",()=>{
   const dark = theme.getAttribute("aria-pressed")!=="true"
   setDark(dark)
-  try { localStorage.setItem("tomonet-theme",dark?"dark":"light") } catch { /* session only */ }
+  try { localStorage.setItem("pathlens-theme",dark?"dark":"light") } catch { /* session only */ }
 })
 let catalogItems = []
 function historyList(items,id) {

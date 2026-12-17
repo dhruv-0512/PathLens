@@ -5,11 +5,11 @@ import re
 import stat
 from datetime import datetime, timedelta
 
-from tomonet.lab import qualification as lab
-from tomonet.lab.diamond import nodes
-from tomonet.lab.timing import BUILD_SECONDS
-from tomonet.lab.udp import join, plans
-from tomonet.measured import calibrate
+from pathlens.lab import qualification as lab
+from pathlens.lab.diamond import nodes
+from pathlens.lab.timing import BUILD_SECONDS
+from pathlens.lab.udp import join, plans
+from pathlens.measured import calibrate
 
 
 def require(ok, message="Malformed evidence"):
@@ -151,13 +151,16 @@ def audit_measured(folder, build, trace, *, collected=None):
             and sorted(set(before)) == before)
     match(read(folder/"after.json"), before)
     names = manifest["nodes"]
-    token = re.fullmatch(r"tnx-([0-9a-f]{10})-a", names["a"])
-    require(token and names == nodes(token[1]) and set(before).isdisjoint(names.values()))
-    match(read(folder/"owned.json"), list(nodes(token[1]).values()))
+    token = re.fullmatch(r"(pathlens|tnx)-([0-9a-f]{10})-a", names["a"])
+    require(token and set(before).isdisjoint(names.values()))
+    # Historical names are accepted only in offline evidence, never by live agents.
+    expected = {role: f"{token[1]}-{token[2]}-{role}" for role in nodes(token[2])}
+    match(names, expected)
+    order = list(expected.values())
+    match(read(folder/"owned.json"), order)
     ownership = read(folder/"ownership.json")
     initial, owned = ownership["before"], ownership["owned"]
     match(read(folder/"creation.json"), dict(pending=None, owned=owned))
-    order = list(nodes(token[1]).values())
     require(type(initial) is type(owned) is dict and sorted(initial) == before
             and set(owned) == set(order))
     identities = [*initial.values(), *owned.values()]

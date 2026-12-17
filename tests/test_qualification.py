@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from tomonet.lab import qualification as q
+from pathlens.lab import qualification as q
 
 
 class QualificationTests(unittest.TestCase):

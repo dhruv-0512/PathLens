@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tomonet import offline_comparison as comparison
+from pathlens import offline_comparison as comparison
 
 
 class ComparisonTests(unittest.TestCase):

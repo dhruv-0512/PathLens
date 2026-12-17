@@ -49,7 +49,7 @@ def dot(x,y,r,col):
 
 def start(i, title, note):
     box(0,0,W,H,"FFFFFF")
-    text(42,34,"TOMONET-X    /    STAGE A     •     MEASURED UDP",12,colors["shared"],True)
+    text(42,34,"PATHLENS    /    STAGE A     •     MEASURED UDP",12,colors["shared"],True)
     text(858,34,f"FIGURE  {i}   /   3",12,mute,True,1)
     text(42,72,title,26,ink,True)
     text(42,98,note,14,mute)

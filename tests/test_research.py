@@ -1,9 +1,9 @@
 from dataclasses import asdict
 import unittest
-from tomonet.inference import Flow, Model, Observation, assess
-from tomonet.simulation import routes
-from tomonet.lab import diamond, udp
-from tomonet.evaluation import interval
+from pathlens.inference import Flow, Model, Observation, assess
+from pathlens.simulation import routes
+from pathlens.lab import diamond, udp
+from pathlens.evaluation import interval
 
 
 class ResearchTests(unittest.TestCase):

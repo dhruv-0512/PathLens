@@ -9,10 +9,10 @@ from itertools import cycle, product
 from pathlib import Path
 from random import Random
 
-from tomonet.lab.udp import plans
-from tomonet.lab.timing import span
-from tomonet.measured import PATHS, Session, calibrate
-from tomonet.offline_comparison import predict
+from pathlens.lab.udp import plans
+from pathlens.lab.timing import span
+from pathlens.measured import PATHS, Session, calibrate
+from pathlens.offline_comparison import predict
 from .confirmatory_evidence import audit_measured, decode, match, read, read_bytes, require
 from .confirmatory_design import POLICIES, STATES, design, orders
 

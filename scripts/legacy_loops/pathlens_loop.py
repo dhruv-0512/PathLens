@@ -1,4 +1,4 @@
-"""Run from the TomoNet-X project root using python3. Standard library only."""
+"""Run from the PathLens project root using python3. Standard library only."""
 import argparse
 import hashlib
 import os
@@ -16,7 +16,7 @@ TASKS = [
     "Integrate new methods into a separate offline comparison with held-out synthetic seeds, healthy controls, grouped scoring, detection errors, calibration, abstentions, and per-policy costs. Run only small offline smoke tests. Verify predictions freeze before scoring and replay without truth.",
     "Review the changes, run the offline regression suite, fix regressions, and write docs/NEXT_LIVE.md with exact dry-run and qualification commands, estimated costs, acceptance checks, cleanup, and unresolved questions. Separate live evidence from simulation. Do not start a live study."
 ]
-RULES = """Work inside the existing TomoNet-X repository. Read the relevant docs,
+RULES = """Work inside the existing PathLens repository. Read the relevant docs,
 source, existing progress and tests before editing. Complete only the assigned
 stage. Keep existing user work, archived runs, original algorithms and raw data
 intact. Never tune to pilot outcomes. Keep ground truth and queue evidence out
@@ -36,8 +36,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
-    if not Path("src/tomonet").is_dir() or not Path("pyproject.toml").is_file():
-        raise SystemExit("Run from your TomoNet-X repository root.")
+    if not Path("src/pathlens").is_dir() or not Path("pyproject.toml").is_file():
+        raise SystemExit("Run from your PathLens repository root.")
     if args.preview:
         for i, task in enumerate(TASKS, 1):
             print(i, task)
@@ -48,7 +48,7 @@ def main():
     if not shutil.which("codex"):
         raise SystemExit("Codex CLI missing from PATH.")
     key = hashlib.sha256(str(Path.cwd().resolve()).encode()).hexdigest()[:16]
-    state = Path.home()/".local"/"state"/"tomonet-loop"/key
+    state = Path.home()/".local"/"state"/"pathlens-loop"/key
     state.mkdir(mode=0o700, parents=True, exist_ok=True)
     lock = (state/"lock").open("a")
     try:
