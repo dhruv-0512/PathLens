@@ -104,3 +104,37 @@ class Safeguards(TestCase):
             evidence = json.loads((root/"ownership.json").read_text())
             self.assertEqual(evidence["before"], evidence["after"])
             self.assertEqual(len(evidence["during"]), 7)
+
+    def test_cooperative_signals_during_setup_and_capture(self):
+        import signal
+        for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+            for phase in ('setup', 'capture'):
+                store = {}
+                previous = signal.getsignal(sig)
+
+                def execute(argv):
+                    if argv[1:3] == ['netns', 'add']:
+                        store[argv[3]] = [1, len(store)+1]
+                        if phase == 'setup' and len(store) == 2:
+                            signal.raise_signal(sig)
+                    if argv[1:3] == ['netns', 'del']:
+                        del store[argv[3]]
+                    return '[{"dev":"fixture"}]'
+
+                with self.subTest(signal=sig, phase=phase), TemporaryDirectory() as tmp, \
+                        patch.object(controlled,'active', lambda: set(store)), \
+                        patch.object(controlled,'identity',store.__getitem__), \
+                        patch.object(controlled,'run',execute):
+                    root = Path(tmp)
+                    manifest = {}
+                    with self.assertRaises(InterruptedError):
+                        with controlled.topology(root,manifest) as (_,guard):
+                            self.assertEqual(phase,'capture')
+                            signal.raise_signal(sig)
+                            guard()
+                    self.assertEqual(signal.getsignal(sig),previous)
+                    self.assertFalse(store)
+                    journal=json.loads((root/'ownership.json').read_text())
+                    self.assertIsNone(journal['pending'])
+                    self.assertEqual(len(journal['removed']),2 if phase=='setup' else 6)
+                    self.assertEqual(journal['before'],journal['after'])

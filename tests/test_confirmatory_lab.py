@@ -355,3 +355,22 @@ class LabTests(unittest.TestCase):
                     send.assert_not_called()
                 if failure == "receiver":
                     proc.communicate.assert_called_once_with(timeout=15)
+
+    def test_independent_pilot_audit(self):
+        from scripts import audit_engineering_pilot as post
+        fixture = self.root/'engineering-pilot-fixture'
+        c.dry.generate(fixture,dict(order=1, endpoint=2, policy=3))
+        output = self.root/'engineering-pilot-run-mock'
+        original = c.attempt
+
+        def collect(folder,build,assignment):
+            self.build = build
+            original(folder,build,assignment)
+
+        with patch.object(c,'attempt',collect), patch.object(c.os,'geteuid',return_value=0):
+            post.prep.engineering(fixture,output,4,execute=True)
+        result = post.audit(output)
+        self.assertEqual(result['sent'],4352)
+        self.assertEqual(result['received'],4352-4*256)
+        self.assertEqual(result['residual_count'],0)
+        self.assertEqual(result['windows'],184)
