@@ -53,8 +53,7 @@ sha256sum --quiet -c docs/results/stage-a/evidence.sha256 docs/results/pilot-ori
   of older namespaces.
 - The installed package includes `pathlens.loss_patterns` and
   `pathlens.security_analysis`. The corresponding scripts remain compatible
-  launchers. The first automation runner moved to
-  `scripts/legacy_loops/pathlens_loop.py`.
+  launchers. Retired development runners are available in Git history.
 - The identifiers `tomonet.synthetic.v6.1` and `tomonet.synthetic.ml_robust.v1`
   describe existing data formats. Both readers and producers retain them.
   The dashboard reads `tomonet-theme` only as a fallback for an existing

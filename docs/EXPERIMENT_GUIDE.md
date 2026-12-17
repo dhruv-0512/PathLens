@@ -2,6 +2,12 @@
 
 Start with the [installation instructions](../README.md#quick-start). Run commands from the repository root. Install the research dependencies before running the full offline checks.
 
+```sh
+.venv/bin/python -m pip install '.[research,test]'
+bash scripts/check.sh
+PYTHONPATH=src .venv/bin/python -m unittest discover -s dashboard -t .
+```
+
 ## Replay measured pilot data
 
 These commands require the original local pilot archive. They use saved measurements and leave the network untouched.

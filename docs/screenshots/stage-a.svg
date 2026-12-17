@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="570" viewBox="0 0 660 570">
+<rect width="660" height="570" rx="14" fill="#101c2b"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="23" xml:space="preserve">
+<text x="26" y="41" fill="#67e8ca">$ cd docs/results/stage-a</text>
+<text x="26" y="71" fill="#67e8ca">$ cut -d, -f1,2,6,7 cells.csv | column -ts,</text>
+<text x="26" y="101" fill="#e2ecf5">condition  percent  lost  n</text>
+<text x="26" y="131" fill="#e2ecf5">upper      5        34    768</text>
+<text x="26" y="161" fill="#e2ecf5">upper      10       77    768</text>
+<text x="26" y="191" fill="#e2ecf5">upper      25       168   768</text>
+<text x="26" y="221" fill="#e2ecf5">upper      50       377   768</text>
+<text x="26" y="251" fill="#e2ecf5">lower      5        47    768</text>
+<text x="26" y="281" fill="#e2ecf5">lower      10       79    768</text>
+<text x="26" y="311" fill="#e2ecf5">lower      25       168   768</text>
+<text x="26" y="341" fill="#e2ecf5">lower      50       391   768</text>
+<text x="26" y="371" fill="#e2ecf5">shared     5        82    1536</text>
+<text x="26" y="401" fill="#e2ecf5">shared     10       138   1536</text>
+<text x="26" y="431" fill="#e2ecf5">shared     25       387   1536</text>
+<text x="26" y="461" fill="#e2ecf5">shared     50       755   1536</text>
+</g></svg>

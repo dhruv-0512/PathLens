@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="570" viewBox="0 0 660 570">
+<rect width="660" height="570" rx="14" fill="#101c2b"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="23" xml:space="preserve">
+<text x="26" y="41" fill="#67e8ca">$ pathlens doctor</text>
+<text x="26" y="71" fill="#e2ecf5">{</text>
+<text x="26" y="101" fill="#e2ecf5">  &quot;os&quot;: &quot;Linux&quot;,</text>
+<text x="26" y="131" fill="#e2ecf5">  &quot;kernel&quot;: &quot;6.14.0-37-generic&quot;,</text>
+<text x="26" y="161" fill="#e2ecf5">  &quot;python&quot;: &quot;3.12.3&quot;,</text>
+<text x="26" y="191" fill="#e2ecf5">  &quot;root&quot;: false,</text>
+<text x="26" y="221" fill="#e2ecf5">  &quot;tools&quot;: {</text>
+<text x="26" y="251" fill="#e2ecf5">    &quot;ip&quot;: &quot;/usr/sbin/ip&quot;,</text>
+<text x="26" y="281" fill="#e2ecf5">    &quot;tc&quot;: &quot;/usr/sbin/tc&quot;,</text>
+<text x="26" y="311" fill="#e2ecf5">    &quot;ping&quot;: &quot;/usr/bin/ping&quot;,</text>
+<text x="26" y="341" fill="#e2ecf5">    &quot;sysctl&quot;: &quot;/usr/sbin/sysctl&quot;,</text>
+<text x="26" y="371" fill="#e2ecf5">    &quot;tcpdump&quot;: &quot;/usr/bin/tcpdump&quot;,</text>
+<text x="26" y="401" fill="#e2ecf5">    &quot;nft&quot;: &quot;/usr/sbin/nft&quot;,</text>
+<text x="26" y="431" fill="#e2ecf5">    &quot;git&quot;: &quot;/usr/bin/git&quot;</text>
+<text x="26" y="461" fill="#e2ecf5">  },</text>
+<text x="26" y="491" fill="#e2ecf5">  &quot;prerequisites&quot;: true</text>
+<text x="26" y="521" fill="#e2ecf5">}</text>
+</g></svg>
